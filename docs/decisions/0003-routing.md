@@ -1,0 +1,23 @@
+# ADR-0003 · Policy-based routing via a pluggable strategy interface
+
+**Status:** Accepted · **Date:** 2026-06-30
+
+## Context
+The routing "brain" is the difference between a real product and a thin proxy. A pure
+pass-through is commoditized; an always-on LLM router adds latency, cost, and unpredictability
+to the hot path.
+
+## Decision
+Ship **policy-based routing** behind a **pluggable strategy interface**. v1 strategies:
+`PriorityStrategy`, `QuotaAwareStrategy`, and `QualityStrategy` (benchmark-informed defaults).
+An `LLMStrategy` (per-query smart routing) drops in later behind the same interface. **No LLM
+in the v1 hot path.**
+
+## Alternatives
+- **Thin pass-through** — fastest, weakest moat.
+- **LLM router as the v1 default** — most "magic", but latency/cost/unpredictability up front.
+
+## Consequences
+- Deterministic, explainable routing now; future intelligence without refactoring callers.
+- The strategy interface is a load-bearing seam. See [Architecture](../03-architecture.md),
+  [ADR-0010](0010-quota-routing.md), [ADR-0013](0013-quality-signal.md).

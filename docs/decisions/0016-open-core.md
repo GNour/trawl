@@ -1,0 +1,24 @@
+# ADR-0016 · Open-core distribution (open plumbing, closed brain)
+
+**Status:** Accepted · **Date:** 2026-06-30
+
+## Context
+The Python client is inherently inspectable/patchable, and our ICP is developers who adopt
+open-source infra readily. This is the LiteLLM/Supabase/PostHog fork.
+
+## Decision
+**Open-core.** Open-source (Apache/MIT) the **engine, provider adapters, CLI, MCP server**.
+Keep **proprietary/cloud-only** the learned routing model, control plane, benchmark data
+pipeline, second brain, team/governance, and analytics. The open/closed line is **crisp and
+public** — open = plumbing, closed = brain — and we never yank open features back (no rug-pull).
+
+## Alternatives
+- **Closed/proprietary** — uphill on developer trust/distribution; we build every adapter
+  ourselves.
+- **Source-available (BSL/Elastic-style)** — hedges forks but spooks the developer crowd.
+
+## Consequences
+- Distribution + trust + **community-contributed adapters (5→40)** — a moat accelerator we
+  don't pay for.
+- A fork of the open part gets only a dumb local router; the brain is server-side. Reinforces
+  [ADR-0017](0017-pricing-enforcement.md) (no DRM needed in the client).
