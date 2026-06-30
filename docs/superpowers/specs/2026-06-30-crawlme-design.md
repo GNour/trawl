@@ -1,14 +1,16 @@
-# crawlme — Design Document
+# trawl — Design Document
 
 **Date:** 2026-06-30
 **Status:** Approved for planning
 **Authors:** Founding team
+**Name:** trawl (trawl.dev) — formerly "crawlme"; renamed during brand work to fit the
+intelligent-routing positioning. Repo folder still `crawlme/` for now.
 
 ---
 
 ## 1. Summary
 
-**crawlme** is a unified wrapper over the best web-search / scrape / crawl / deep-research
+**trawl** is a unified wrapper over the best web-search / scrape / crawl / deep-research
 providers (Firecrawl, Exa, Tavily, SERP APIs, etc.) — "OpenRouter/LiteLLM, but for web
 data." A developer installs one tool, connects multiple providers, and gets a single API +
 CLI + SDK + MCP server with smart, policy-based routing across all of them.
@@ -19,8 +21,8 @@ Later phases add categorized smart-search, scheduled deep research, a "second br
 knowledge layer, and a managed-resale tier (the "one master key" north star).
 
 **Positioning (UVP):**
-> **crawlme — the open-source web-data layer for AI agents.**
-> One MCP server / SDK connects every search + scrape provider, and crawlme routes each
+> **trawl — the open-source web-data layer for AI agents.**
+> One MCP server / SDK connects every search + scrape provider, and trawl routes each
 > query to the *best* one — proven by our open provider benchmark, with quota-aware fallback
 > that drains your free tiers first. Your results never touch our servers.
 
@@ -43,12 +45,12 @@ refine §1–§12 below._
    usage and is invisible/un-copyable (a dataset, not a feature). This is the bet-the-company
    moat and the v1 hero.
 2. **Second-brain lock-in moat (later phase).** Stored research → knowledge → reports. Once a
-   user's accumulated knowledge lives in crawlme, leaving means abandoning it. Demoted to a
+   user's accumulated knowledge lives in trawl, leaving means abandoning it. Demoted to a
    later phase; not a v1 headline.
 3. Resale economics and distribution are **tactics/margin engines, not the identity.**
 
 ### How the routing intelligence learns (the quality signal)
-- **Backbone: crawlme-run offline evaluation harness.** We maintain golden query sets per
+- **Backbone: trawl-run offline evaluation harness.** We maintain golden query sets per
   category and periodically run them across all providers, scoring relevance with an LLM judge
   **offline (never in the hot path)**. Needs **no user data**. Solves cold-start (we can ship
   "smart routing" credibly on day one) and doubles as marketing.
@@ -81,7 +83,7 @@ refine §1–§12 below._
   cheaper proxy). We compete on being the **smartest and most reliable**, with a convenience
   tier for those who'd rather not think about it.
 - **Resale (Phase 3) is repositioned as the convenience/overflow valve** — "drain your free
-  tiers first; the instant they run out, crawlme catches you with managed credits, zero new
+  tiers first; the instant they run out, trawl catches you with managed credits, zero new
   signups." Complementary to free-tier draining, sells convenience, **not** price arbitrage.
 
 ### Distribution model — open-core
@@ -96,8 +98,8 @@ refine §1–§12 below._
 
 ### Pricing & enforcement (v1)
 - **Free tier** and **Pro tier** at launch. **MCP is available on the free tier.**
-- crawlme meters its **own calls**, independent of provider quotas. Free tier = capped
-  crawlme-calls (even if provider limits aren't reached); Pro = expanded limits + the smart
+- trawl meters its **own calls**, independent of provider quotas. Free tier = capped
+  trawl-calls (even if provider limits aren't reached); Pro = expanded limits + the smart
   routing, reliability/fallback SLAs, higher local rate limits, production `serve`/MCP, and
   usage analytics.
 - **Enforcement = signed allowance leases (bulk, not per-call).** On sync, the control plane
@@ -108,17 +110,36 @@ refine §1–§12 below._
 
 ---
 
+## 1B. Brand & identity
+
+_Outcome of the 2026-06-30 brand session._
+
+- **Name / domain:** **trawl** — trawl.dev. The name *is* the strategy: cast one net across
+  every provider, keep the best catch.
+- **Hero tagline:** **"Every source. Routed to the best one."** (sells the routing intelligence)
+- **Descriptor / subtitle:** "The open web-data layer for AI agents."
+- **Direction:** "Signal" — sells the *intelligence*, not the net. Developer-infra credibility
+  with a routing-forward mark.
+- **Logo:** primary mark = **"Converge"** (three source nodes curving into one bright "best"
+  node); favicon/app-icon = gradient **"t" monogram** for small sizes.
+- **Palette:** Ink `#0F172A` (base), Indigo `#6366F1` (primary), Cyan `#22D3EE` (accent — the
+  "best result"), Periwinkle `#818CF8` (secondary), Paper `#FFFFFF` (text on dark).
+- **Type:** Inter (wordmark / headings / UI); JetBrains Mono (CLI / code / API docs).
+- **Voice:** precise, developer-first, no hype — "smart and reliable infra," not "magic."
+
+---
+
 ## 2. Goals & non-goals
 
 ### v1 goals
-- One install (`pipx install crawlme`) gives an AI dev unified access to multiple web-data
+- One install (`pipx install trawl`) gives an AI dev unified access to multiple web-data
   providers through CLI, Python SDK, a local HTTP endpoint, and an **MCP server**.
 - **Policy-based routing** with user-controlled ordering and **quota-aware fallback**, so a
   user can drain free tiers across providers in their preferred order before paying anyone.
 - **Delightful onboarding** through a web dashboard: a guided wizard to paste/validate keys,
   toggle providers, and set order + quota caps — then sync that config down to the machine.
 - Strong privacy posture: **search/scrape calls execute locally on the user's machine; raw
-  queries and web results never touch crawlme's servers.** We upload only **derived signals**
+  queries and web results never touch trawl's servers.** We upload only **derived signals**
   (see §1A "signals, not content") to train routing — and only in intelligence mode.
 - A clean metering spine (usage events + derived routing signals) that powers dashboards,
   the routing-intelligence model, and billing/leases.
@@ -164,7 +185,7 @@ Two cleanly separated planes.
 ┌─────────────────────── User's machine (DATA PLANE) ───────────────────────┐
 │  CLI ─┐                                                                     │
 │  SDK ─┤                                                                     │
-│  HTTP ┤──► crawlme engine ──► [policy router] ──► provider adapter ──► 🌐  │
+│  HTTP ┤──► trawl engine ──► [policy router] ──► provider adapter ──► 🌐  │
 │  MCP ─┘         │                                   (Firecrawl/Exa/...)    │
 │                 └── usage event ──────────┐                                 │
 └────────────────────────────────────────── │ ──────────────────────────────┘
@@ -176,12 +197,12 @@ Two cleanly separated planes.
                        └─────────────────────────────────────────────┘
 ```
 
-### Data plane (local — the `crawlme` engine)
+### Data plane (local — the `trawl` engine)
 A pure Python core library. Every call: load synced config/keys → apply routing policy →
 call provider adapter(s) → normalize → emit a usage event. **Results stay local.**
 
 ### Control plane (cloud — Python/FastAPI + Postgres)
-Not on the hot path. Handles account/auth, crawlme-token issuance, config/key custody
+Not on the hot path. Handles account/auth, trawl-token issuance, config/key custody
 (envelope-encrypted), policy storage + sync, usage ingestion + metering, billing, and the
 dashboard. This is also where managed-resale plugs in later — the only future case where a
 call routes *through* the cloud.
@@ -219,9 +240,9 @@ billing record. The metering pipe is built correctly on day one.
    offline (queue + retry); never blocks a call.
 
 ### Surfaces (thin shells over the engine)
-8. **CLI** (`crawlme`) — `login`, `sync`, `search`, `scrape`, `status`, `serve`.
+8. **CLI** (`trawl`) — `login`, `sync`, `search`, `scrape`, `status`, `serve`.
 9. **Python SDK** — `Client` wrapping the same engine in-process.
-10. **`crawlme serve`** — boots two listeners over the one engine:
+10. **`trawl serve`** — boots two listeners over the one engine:
     - **HTTP API** (OpenAI-style local REST endpoint).
     - **MCP server** exposing `web_search` and `scrape_url` tools over **stdio** (desktop
       agents) and **streamable-HTTP** (networked agents). Each tool routes through the policy
@@ -229,7 +250,7 @@ billing record. The metering pipe is built correctly on day one.
       providers behind smart routing.
 
 ### Control plane (cloud — Python/FastAPI + Postgres)
-11. **Auth & accounts** — issues the crawlme token; OAuth/email login for the dashboard.
+11. **Auth & accounts** — issues the trawl token; OAuth/email login for the dashboard.
 12. **Config/key service** — stores provider keys (envelope-encrypted via KMS), enabled state,
     order, quota caps, routing policy; serves the **sync** endpoint; runs **"test key"** probes.
 13. **Metering service** — ingests usage events; aggregates per user/provider/capability for
@@ -250,12 +271,12 @@ keeps it testable and lets us add providers and surfaces without ripple.
 
 ### A) First-run / onboarding
 ```
-install (pipx install crawlme) → `crawlme login`
+install (pipx install trawl) → `trawl login`
   → opens browser → authenticate → dashboard setup wizard
   → user pastes/tests provider keys, sets toggles + order + quota caps
-  → `crawlme login` pulls encrypted config+keys → writes local store → ready
+  → `trawl login` pulls encrypted config+keys → writes local store → ready
 ```
-The one master key the user manages is the **crawlme token** itself; provider keys are
+The one master key the user manages is the **trawl token** itself; provider keys are
 set-and-forget in the dashboard.
 
 ### B) A search+scrape call (hot path)
@@ -284,7 +305,7 @@ blocks the response).
 - **Bad/expired key** → fail that provider fast, skip in fallback, surface "re-validate this
   key in the dashboard"; no silent retries.
 - **No providers enabled / config not synced** → actionable error pointing to
-  `crawlme login` / the wizard.
+  `trawl login` / the wizard.
 - **Rate-limited (429)** → respect `Retry-After`; optionally demote that provider for a
   cooldown window.
 - **Over-quota** → skip/demote per the quota tracker; roll to next provider in order.
@@ -330,7 +351,7 @@ free-tier optimization — it keeps the cloud off the critical path.
 - **Launch providers: Firecrawl, Exa, Tavily, + one SERP (Serper)** — covers semantic,
   citation, full-content, and raw SERP. More adapters follow once the contract is proven.
 - Capabilities: **search + scrape combo** only.
-- Surfaces: **CLI + Python SDK + `crawlme serve` (HTTP + MCP)**.
+- Surfaces: **CLI + Python SDK + `trawl serve` (HTTP + MCP)**.
 - Control plane: auth, config/key service (envelope-encrypted) + "test key", sync, usage
   ingestion, Stripe subscription.
 - Dashboard: setup wizard, provider toggles + drag-order + quota caps, basic usage view,
@@ -346,10 +367,10 @@ team/multi-seat; non-Python SDKs.
 ## 10. Pricing (v1)
 
 BYOK means no per-call markup in v1; revenue comes from the **subscription**, metered on
-**crawlme's own calls** (independent of provider quotas). See §1A for the full rationale.
-- **Free tier** — capped crawlme-calls/month (enforced even when provider limits aren't
+**trawl's own calls** (independent of provider quotas). See §1A for the full rationale.
+- **Free tier** — capped trawl-calls/month (enforced even when provider limits aren't
   reached), **MCP included**, basic local routing, free-tier-drainer (top-of-funnel).
-- **Pro (flat monthly)** — expanded crawlme-call limits + the genuinely valuable, server-side
+- **Pro (flat monthly)** — expanded trawl-call limits + the genuinely valuable, server-side
   capabilities: **benchmark-backed smart routing**, reliability/fallback SLAs, higher local
   rate limits, production `serve` (HTTP + MCP), and usage analytics.
 - **Enforcement:** signed allowance leases (bulk, not per-call); paid value lives server-side.
@@ -364,9 +385,9 @@ does not depend on them.
 
 | Phase | Onboarding | Key model | New capability |
 |---|---|---|---|
-| **v1 / MVP** | Guided wizard: deep-link + paste + validate + toggles + order + quota caps; `crawlme login` syncs down | BYOK, envelope-encrypted in cloud, user manages 1 crawlme token | Search + scrape, policy+quota routing, CLI/SDK/HTTP/MCP |
+| **v1 / MVP** | Guided wizard: deep-link + paste + validate + toggles + order + quota caps; `trawl login` syncs down | BYOK, envelope-encrypted in cloud, user manages 1 trawl token | Search + scrape, policy+quota routing, CLI/SDK/HTTP/MCP |
 | **Phase 2** | OAuth "Connect" for providers that support it | Still user's accounts, fewer manual pastes | More providers; crawl; `LLMStrategy` + provider categories (smart-search) |
-| **Phase 3** | "Use crawlme-managed providers" switch — zero provider setup | **Managed resale** — one master key, truly | Scheduled deep research; second-brain storage + markdown reports + knowledge building |
+| **Phase 3** | "Use trawl-managed providers" switch — zero provider setup | **Managed resale** — one master key, truly | Scheduled deep research; second-brain storage + markdown reports + knowledge building |
 
 ---
 
