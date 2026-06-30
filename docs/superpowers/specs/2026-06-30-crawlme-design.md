@@ -346,14 +346,19 @@ free-tier optimization — it keeps the cloud off the critical path.
 ## 9. v1 / MVP scope cut
 
 ### In
-- Python core engine: adapters, normalization, `PriorityStrategy` + `QuotaAwareStrategy`,
-  executor w/ fallback, local config/key store, quota tracker, usage reporter.
+- Python core engine: adapters, normalization, `PriorityStrategy` + `QuotaAwareStrategy` +
+  **`QualityStrategy`** (benchmark-informed routing defaults, no LLM in hot path), executor
+  w/ fallback, local config/key store, quota tracker, usage reporter.
 - **Launch providers: Firecrawl, Exa, Tavily, + one SERP (Serper)** — covers semantic,
   citation, full-content, and raw SERP. More adapters follow once the contract is proven.
 - Capabilities: **search + scrape combo** only.
 - Surfaces: **CLI + Python SDK + `trawl serve` (HTTP + MCP)**.
+- **Hero deliverable — offline eval harness + public benchmark:** golden query sets per
+  category, an offline LLM-judge scoring pipeline, published benchmark results, and the
+  benchmark-derived routing defaults that power `QualityStrategy`. Ships at launch — it is the
+  proof behind "routes to the best provider" and the cold-start for routing intelligence.
 - Control plane: auth, config/key service (envelope-encrypted) + "test key", sync, usage
-  ingestion, Stripe subscription.
+  ingestion, **signed allowance leases**, derived-signal ingestion, Stripe subscription.
 - Dashboard: setup wizard, provider toggles + drag-order + quota caps, basic usage view,
   billing.
 
