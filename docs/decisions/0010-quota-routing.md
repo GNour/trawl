@@ -1,3 +1,13 @@
+---
+status: status/evergreen
+type: type/decision
+topics: [topic/system-design, topic/backend]
+ai: [ai/ready]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # ADR-0010 · Ordered, quota-aware routing (drain free tiers)
 
 **Status:** Accepted · **Date:** 2026-06-30

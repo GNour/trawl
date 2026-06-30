@@ -1,3 +1,13 @@
+---
+status: status/in-progress
+type: type/project
+topics: [topic/ai, topic/business]
+ai: [ai/ready]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # 00 · Overview
 
 ## What trawl is

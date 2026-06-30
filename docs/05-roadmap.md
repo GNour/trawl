@@ -1,3 +1,13 @@
+---
+status: status/in-progress
+type: type/project
+topics: [topic/business, topic/system-design]
+ai: [ai/ready]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # 05 · Roadmap
 
 Three phases. Each is gated on the previous proving out — we don't build resale before

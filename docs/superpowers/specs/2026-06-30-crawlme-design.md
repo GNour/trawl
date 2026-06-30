@@ -1,3 +1,13 @@
+---
+status: status/archived
+type: type/note
+topics: []
+ai: [ai/do-not-use]
+source: "superseded by docs/ knowledge base"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # trawl — Design Document (moved)
 
 > **This monolithic spec has been split into a structured, cross-linked knowledge base.**

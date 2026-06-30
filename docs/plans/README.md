@@ -1,3 +1,13 @@
+---
+status: status/in-progress
+type: type/project
+topics: [topic/backend]
+ai: [ai/ready]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # Implementation plans
 
 Detailed, sequenced build plans for trawl, written one **vertical slice** at a time (the v1 is

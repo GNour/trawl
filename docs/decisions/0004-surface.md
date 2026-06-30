@@ -1,3 +1,13 @@
+---
+status: status/evergreen
+type: type/decision
+topics: [topic/system-design]
+ai: [ai/ready]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # ADR-0004 · Primary surface is API + CLI/SDK/MCP; web app is a control panel
 
 **Status:** Accepted · **Date:** 2026-06-30

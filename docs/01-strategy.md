@@ -1,3 +1,13 @@
+---
+status: status/in-progress
+type: type/doc
+topics: [topic/business, topic/ai]
+ai: [ai/opinion]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # 01 · Strategy
 
 _The business spine. Outcome of the 2026-06-30 grill-me / CEO review. Where this refines the

@@ -1,3 +1,13 @@
+---
+status: status/in-progress
+type: type/doc
+topics: [topic/system-design, topic/backend, topic/ai]
+ai: [ai/ready]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # 03 · Architecture
 
 ## Two planes

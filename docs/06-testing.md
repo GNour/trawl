@@ -1,3 +1,13 @@
+---
+status: status/in-progress
+type: type/doc
+topics: [topic/backend, topic/system-design]
+ai: [ai/ready]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # 06 · Testing strategy
 
 The engine is a pure library, so the bulk of value is covered by **fast, offline** unit /

@@ -1,3 +1,13 @@
+---
+status: status/in-progress
+type: type/project
+topics: [topic/system-design, topic/business]
+ai: [ai/ready]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # 04 · v1 / MVP scope cut
 
 The v1 is deliberately narrow. The bet is that **benchmark-backed smart routing** (the hero)

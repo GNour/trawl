@@ -1,3 +1,13 @@
+---
+status: status/evergreen
+type: type/doc
+topics: [topic/writing, topic/business]
+ai: [ai/ready]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # 02 · Brand & identity
 
 _Outcome of the 2026-06-30 brand session. See [ADR-0018](decisions/0018-name.md) and

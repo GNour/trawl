@@ -1,3 +1,13 @@
+---
+status: status/todo
+type: type/question
+topics: [topic/system-design]
+ai: [ai/needs-cleanup]
+source: "internal — trawl design sessions (2026-06-30)"
+created: 2026-06-30
+updated: 2026-06-30
+---
+
 # 07 · Open questions / TBD
 
 Things deliberately left open. None block v1 architecture.
