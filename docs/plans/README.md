@@ -23,6 +23,8 @@ too large for a single monolithic plan).
 | 0004 | [Slice 4 — `trawl login` + sync-down](0004-slice-4-login-sync.md) | Ready to execute (after Slice 3) |
 | 0005 | [Slice 5 — Quota tracker + QuotaAwareStrategy + usage reporting](0005-slice-5-quota-usage.md) | Ready to execute (after Slices 1, 3, 4) |
 | 0006 | [Slice 6 — Eval harness + public benchmark + QualityStrategy (hero)](0006-slice-6-eval-benchmark.md) | Ready to execute (after Slice 2; pairs with Slice 3) |
+| 0007 | [Slice 7 — Signed leases + Free/Pro enforcement + Stripe billing](0007-slice-7-leases-billing.md) | Ready to execute (after Slices 3, 4, 5) |
+| 0008 | Slice 8 — Next.js dashboard (setup wizard, toggles + drag-order + quota caps, usage view, billing) | **Not yet planned — TODO** |
 
 > **Slice 1 — "One provider, end to end, local-only":** the core engine (adapter interface +
 > normalization + executor + `PriorityStrategy`) with a *single* provider adapter (Tavily),
