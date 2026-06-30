@@ -18,6 +18,94 @@ a **search + scrape** wedge, **policy-based routing**, and an **API/CLI/MCP-firs
 Later phases add categorized smart-search, scheduled deep research, a "second brain"
 knowledge layer, and a managed-resale tier (the "one master key" north star).
 
+**Positioning (UVP):**
+> **crawlme — the open-source web-data layer for AI agents.**
+> One MCP server / SDK connects every search + scrape provider, and crawlme routes each
+> query to the *best* one — proven by our open provider benchmark, with quota-aware fallback
+> that drains your free tiers first. Your results never touch our servers.
+
+The standout claim is the intersection no incumbent occupies today: **intelligent** (best-
+provider routing, benchmark-backed) + **open** (distribution, trust, community adapters) +
+**MCP-native** + **privacy-credible** (signals-not-content) + **cost-smart** (free-tier
+draining) — all true at launch. LiteLLM/OpenRouter are LLM routing; Firecrawl is a single
+first-party provider; SERP APIs are dumb pipes. The intersection is the white space.
+
+---
+
+## 1A. Business strategy, moat & positioning
+
+_Outcome of the 2026-06-30 grill-me / CEO review. These decisions take precedence where they
+refine §1–§12 below._
+
+### Moat — what gets harder to copy as we grow
+1. **Routing-intelligence moat (primary, compounding).** A learned model of "which provider
+   gives the best result, at the lowest cost, for *this kind* of query." It improves with
+   usage and is invisible/un-copyable (a dataset, not a feature). This is the bet-the-company
+   moat and the v1 hero.
+2. **Second-brain lock-in moat (later phase).** Stored research → knowledge → reports. Once a
+   user's accumulated knowledge lives in crawlme, leaving means abandoning it. Demoted to a
+   later phase; not a v1 headline.
+3. Resale economics and distribution are **tactics/margin engines, not the identity.**
+
+### How the routing intelligence learns (the quality signal)
+- **Backbone: crawlme-run offline evaluation harness.** We maintain golden query sets per
+  category and periodically run them across all providers, scoring relevance with an LLM judge
+  **offline (never in the hot path)**. Needs **no user data**. Solves cold-start (we can ship
+  "smart routing" credibly on day one) and doubles as marketing.
+- **Public benchmark.** The eval results are published as "The Web-Data Provider Benchmark"
+  (best provider for finance vs. code vs. news, etc.) — a content/distribution flywheel and
+  the proof behind the routing claim. **Ships with launch.**
+- **Amplifier: implicit user signals.** Success/latency/cost + behavioral tells (re-query =
+  dissatisfaction, scraped-a-result = useful, agent stopped = satisfied) personalize routing
+  on top of the global benchmark. Explicit `feedback()` API is a bonus, not a dependency.
+
+### Privacy ↔ intelligence reconciliation (signals, not content)
+- We **never upload raw queries or raw results.** We upload **derived signals**: query
+  embedding/category, chosen provider, latency, cost, quality proxy. Enough to train routing;
+  keeps the "your results never touch our servers" claim **literally true**.
+- The second brain is **local-first**, with optional **end-to-end-encrypted** cloud sync
+  (we store ciphertext we cannot read).
+- **Two-tier packaging:** a **privacy-max** mode (pure local, zero telemetry, no second brain)
+  and an **intelligence** mode (share signals → smart routing + synced second brain).
+  Default to intelligence; privacy-max defuses hardliners and enterprise procurement.
+
+### ICP — who v1 is for
+- **Primary: builders/developers (infra-first).** Land via MCP server + SDK, bottoms-up,
+  developer-led growth. Routing intelligence compounds fastest when machines hammer the API.
+- Knowledge-workers / the second brain are a **deliberate later expansion**, not parallel
+  work. v1 marketing language is developer-infra, **not** "deep research reports."
+
+### Monetization — sell intelligence + reliability, not calls
+- The free-tier optimizer is **top-of-funnel acquisition**, not the business.
+- **We do not compete on being the cheapest web-data calls** (there's always a free tier or a
+  cheaper proxy). We compete on being the **smartest and most reliable**, with a convenience
+  tier for those who'd rather not think about it.
+- **Resale (Phase 3) is repositioned as the convenience/overflow valve** — "drain your free
+  tiers first; the instant they run out, crawlme catches you with managed credits, zero new
+  signups." Complementary to free-tier draining, sells convenience, **not** price arbitrage.
+
+### Distribution model — open-core
+- **Open (Apache/MIT):** engine, provider adapters, CLI, MCP server. Wins developer trust +
+  distribution, and lets the **community contribute adapters 5→40** (a moat accelerator we
+  don't pay for).
+- **Closed / cloud-only:** the learned routing model, control plane, benchmark data pipeline,
+  second brain, team/governance, analytics.
+- **Discipline:** the open/closed line is crisp and public — open = plumbing, closed = brain.
+  We never yank open features back behind the paywall (no rug-pull). A fork of the open part
+  gets only a *dumb local router*; the brain is server-side.
+
+### Pricing & enforcement (v1)
+- **Free tier** and **Pro tier** at launch. **MCP is available on the free tier.**
+- crawlme meters its **own calls**, independent of provider quotas. Free tier = capped
+  crawlme-calls (even if provider limits aren't reached); Pro = expanded limits + the smart
+  routing, reliability/fallback SLAs, higher local rate limits, production `serve`/MCP, and
+  usage analytics.
+- **Enforcement = signed allowance leases (bulk, not per-call).** On sync, the control plane
+  issues a signed, short-lived allowance (e.g., "N calls, valid 24h"; Pro = larger/longer).
+  The engine decrements locally (hot path stays 100% local; offline works within the lease)
+  and re-leases in bulk when exhausted/expired. **No DRM in the open client** — the genuinely
+  valuable capabilities live server-side, so a cracked free client is stuck with dumb routing.
+
 ---
 
 ## 2. Goals & non-goals
@@ -29,9 +117,12 @@ knowledge layer, and a managed-resale tier (the "one master key" north star).
   user can drain free tiers across providers in their preferred order before paying anyone.
 - **Delightful onboarding** through a web dashboard: a guided wizard to paste/validate keys,
   toggle providers, and set order + quota caps — then sync that config down to the machine.
-- Strong privacy posture: **search/scrape calls execute locally on the user's machine; web
-  results never touch crawlme's servers.**
-- A clean metering spine (usage events) that powers dashboards now and billing later.
+- Strong privacy posture: **search/scrape calls execute locally on the user's machine; raw
+  queries and web results never touch crawlme's servers.** We upload only **derived signals**
+  (see §1A "signals, not content") to train routing — and only in intelligence mode.
+- A clean metering spine (usage events + derived routing signals) that powers dashboards,
+  the routing-intelligence model, and billing/leases.
+- Benchmark-backed **smart routing as the v1 hero**, with the public benchmark shipped at launch.
 
 ### Non-goals (v1) — designed-for, built-later
 - Crawl and scheduled deep research capabilities.
@@ -56,6 +147,12 @@ knowledge layer, and a managed-resale tier (the "one master key" north star).
 | Stack | **Python core/CLI/API + Next.js dashboard** | At-home for the LiteLLM/AI-dev audience; `pipx`/PyPI distribution |
 | Engine form factor | **Library + CLI + `serve` (HTTP + MCP)** over one core | Library for scripts, proxy/MCP for agents — same engine, zero logic duplication |
 | Key custody | **Server-side envelope encryption** (KMS); deep hardening later | Enables "test key" validation now and managed-resale later; webapp is source of truth for config |
+| Moat | **Routing intelligence (primary) + second-brain lock-in (later)** | Only data-driven, compounding, un-copyable advantages; wrapper convenience is table stakes |
+| ICP | **Builders/developers, infra-first** | Matches MCP/SDK/BYOK; bottoms-up DLG; routing model compounds fastest under machine traffic |
+| Telemetry | **Signals, not content** (intelligence vs privacy-max tiers) | Trains routing without harvesting raw queries/results; keeps privacy claim literally true |
+| Quality signal | **Offline eval harness + public benchmark**, amplified by implicit signals | Objective, no user data, solves cold-start, doubles as marketing/distribution |
+| Distribution | **Open-core** (open engine/adapters/CLI/MCP; closed brain) | Developer trust + distribution + community-contributed adapters; fork gets only dumb router |
+| Enforcement | **Signed allowance leases (bulk, not per-call)** + server-side value | Real-enough limits without putting cloud on hot path; no DRM in open client |
 
 ---
 
@@ -248,13 +345,18 @@ team/multi-seat; non-Python SDKs.
 
 ## 10. Pricing (v1)
 
-BYOK means no per-call markup in v1; revenue comes from the **subscription**:
-- **Free tier** — capped crawlme calls/month + limited providers, to drive adoption.
-- **Pro (flat monthly)** — unlimited providers, quota-aware routing, `serve` (HTTP + MCP),
-  usage analytics.
+BYOK means no per-call markup in v1; revenue comes from the **subscription**, metered on
+**crawlme's own calls** (independent of provider quotas). See §1A for the full rationale.
+- **Free tier** — capped crawlme-calls/month (enforced even when provider limits aren't
+  reached), **MCP included**, basic local routing, free-tier-drainer (top-of-funnel).
+- **Pro (flat monthly)** — expanded crawlme-call limits + the genuinely valuable, server-side
+  capabilities: **benchmark-backed smart routing**, reliability/fallback SLAs, higher local
+  rate limits, production `serve` (HTTP + MCP), and usage analytics.
+- **Enforcement:** signed allowance leases (bulk, not per-call); paid value lives server-side.
 
-Per-call margin arrives with the **managed-resale tier (Phase 3)**. Exact numbers are TBD and
-the architecture does not depend on them.
+Per-call margin arrives with the **managed-resale tier (Phase 3)**, positioned as the
+convenience/overflow valve (not price arbitrage). Exact numbers are TBD and the architecture
+does not depend on them.
 
 ---
 
