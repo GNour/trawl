@@ -33,7 +33,7 @@ Each lesson should answer:
 | 0001 | [[learning-path/python/lessons/0001-python-project-scaffold\|Python project scaffold]] | Done |
 | 0002 | Tests with `pytest` | Not started |
 | 0003 | Modules, packages, and imports | Not started |
-| 0004 | Data models with `pydantic` | Not started |
+| 0004 | [[learning-path/python/lessons/0004-data-models-with-pydantic\|Data models with `pydantic`]] | Done |
 | 0005 | Exceptions and custom errors | Not started |
 | 0006 | Config loading | Not started |
 | 0007 | Classes and provider interfaces | Not started |

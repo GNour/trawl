@@ -31,8 +31,9 @@ Set up the Python project scaffold for `trawl` and understand every file we crea
 | Create and activate a virtual environment | Done | Used `uv venv` instead of stdlib `venv`. |
 | Run first `pytest` test | Done | `tests/test_smoke.py` passed after editable install. |
 | Understand `src/` layout | Done | Package lives at `src/trawl/`, installed rather than imported directly. |
-| Understand imports | In progress | Saw `import trawl` work only after editable install; deeper import mechanics come with Lesson 0003. |
+| Understand imports | Done | Used `from trawl.models import A, B, C` (submodule, multiple names); dedicated deep-dive still pending as [[learning-path/python/lessons/README\|Lesson 0003]]. |
 | Understand `__init__.py` | Done | Holds `__version__`; makes the directory a real package. |
+| Understand `pydantic` models | Done | See [[learning-path/python/lessons/0004-data-models-with-pydantic\|Lesson 0004]]. |
 
 ## Session Log
 
@@ -120,6 +121,57 @@ uv pip install -e ".[dev]"
 - What does `[tool.hatch.build.targets.wheel] packages = ["src/trawl"]` actually control?
 - Why is a linter/formatter (`ruff`) part of "setting up the dev environment" rather than optional
   polish?
+
+---
+
+## 2026-07-01 - Canonical Models (MVP 1 Slice 1 Task 2)
+
+### Built
+
+- `tests/test_models.py` (test-first): asserts `SearchResponse`/`Document` construct correctly and
+  that mutable-default fields (`raw`, `fallbacks_attempted`) come back empty per-instance.
+- `src/trawl/models.py`: `RunMetadata`, `SearchResult`, `SearchResponse`, `Document` as `pydantic`
+  models.
+
+### Learned
+
+- Ran the red step first: importing `trawl.models` before the file existed produced a pytest
+  **collection error** (`ModuleNotFoundError`), not a normal test failure — the difference being
+  that a collection error happens before pytest can even load the test function, versus a failure
+  happening once the test body actually runs and an `assert` doesn't hold.
+- Asked and answered, in detail, what `from __future__ import annotations`, `typing`, and
+  `pydantic` are each for, and why `pydantic.BaseModel` (runtime validation) is different from a
+  plain `typing` hint (static-analysis only, not enforced by Python itself). Full writeup:
+  [[learning-path/python/lessons/0004-data-models-with-pydantic|Lesson 0004]].
+- Deliberately chose to keep all four models in one `models.py` rather than a `models/` directory
+  with one file per class — reasoning captured in Lesson 0004's design note.
+- Dropped the reference plan's unused `HttpUrl` import since every URL field is typed `str`; `ruff`
+  would have flagged it as `F401`.
+
+### Syntax Introduced
+
+See [[learning-path/python/lessons/0004-data-models-with-pydantic|Lesson 0004]] for the full
+`models.py` and test code.
+
+### Commands Run
+
+```powershell
+.venv\Scripts\python -m pytest tests\test_models.py -v
+.venv\Scripts\python -m ruff check .
+```
+
+### Still Confusing
+
+- None outstanding — both open questions from this session (the `__future__` import's actual
+  necessity here, and the file-per-model question) were resolved during the session itself.
+
+### Revision Prompts
+
+- Why does a plain `typing` annotation *not* stop bad data at runtime, but a `pydantic.BaseModel`
+  field does?
+- Construct two `RunMetadata` instances and explain, without looking it up, why mutating one's
+  `.attempts` list does *not* affect the other.
+- When would splitting `models.py` into a `models/` package actually become worth it?
 
 ---
 [[learning-path/python/README|Python learning path]]

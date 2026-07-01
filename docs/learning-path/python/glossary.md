@@ -33,6 +33,14 @@ Short definitions for terms encountered while building `trawl`.
 | linter              | A tool that flags likely bugs or style problems without changing your code (`ruff check`). |
 | formatter           | A tool that rewrites code into a consistent style (`ruff format`). |
 | `src/` layout       | Putting the real package under `src/<name>/` instead of the repo root, so tests import the *installed* package, not a local file by accident. |
+| type hint           | An annotation (e.g. `title: str`) describing expected shape; read by tools like Pylance but not enforced by plain Python at runtime on its own. |
+| `pydantic`          | Third-party library that adds runtime validation on top of type hints via `BaseModel`. |
+| `BaseModel`          | pydantic's base class; subclassing it turns type-annotated attributes into validated, enforced fields. |
+| `ValidationError`   | The error `pydantic` raises when a value doesn't match a model field's declared type. |
+| `Literal[...]`      | A `typing` construct restricting a field to one of a fixed set of exact values (e.g. `Literal["search", "scrape"]`). |
+| mutable default argument | A classic Python bug: a mutable default (`[]`, `{}`) is created once at definition time and shared across every instance/call that doesn't override it. Avoided in pydantic with `Field(default_factory=list)`. |
+| collection error    | A pytest failure that happens while *loading* a test file (e.g. a bad import), before any test function actually runs — distinct from a normal test failure inside a running test. |
+| forward reference   | A type hint that refers to a class not yet fully defined (itself, or something later in the file); `from __future__ import annotations` makes this work without manually quoting the type. |
 
 Add terms as soon as they appear in the project.
 
