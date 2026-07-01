@@ -30,7 +30,7 @@ Each lesson should answer:
 
 | # | Lesson | Status |
 |---|---|---|
-| 0001 | Python project scaffold | Not started |
+| 0001 | [[learning-path/python/lessons/0001-python-project-scaffold\|Python project scaffold]] | Done |
 | 0002 | Tests with `pytest` | Not started |
 | 0003 | Modules, packages, and imports | Not started |
 | 0004 | Data models with `pydantic` | Not started |

@@ -27,6 +27,12 @@ Short definitions for terms encountered while building `trawl`.
 | MCP                 | Model Context Protocol; a way to expose tools to AI agents.     |
 | adapter             | Code that wraps an external provider behind a common interface. |
 | interface           | A shared contract that different implementations follow.        |
+| build backend       | The tool (`hatchling` for `trawl`) that turns `pyproject.toml` + source into an installable package. |
+| editable install    | Installing a package so it's importable while still pointing at the live source directory (`pip install -e .`); code edits apply without reinstalling. |
+| `uv`                | A fast all-in-one tool for virtual environments and dependency installation; replaces separate `venv` + `pip` commands. |
+| linter              | A tool that flags likely bugs or style problems without changing your code (`ruff check`). |
+| formatter           | A tool that rewrites code into a consistent style (`ruff format`). |
+| `src/` layout       | Putting the real package under `src/<name>/` instead of the repo root, so tests import the *installed* package, not a local file by accident. |
 
 Add terms as soon as they appear in the project.
 
