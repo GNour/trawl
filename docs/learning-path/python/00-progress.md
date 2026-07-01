@@ -20,7 +20,10 @@ without needing the chat transcript.
 
 ## Current Learning Goal
 
-Set up the Python project scaffold for `trawl` and understand every file we create.
+Implement MVP 1 (Slices 1-4) end to end, understanding every concept introduced along the way.
+From this point on, implementation sessions are guided and documented rather than typed live —
+review the code and the linked lessons afterward; the "Revision Prompts" in each session are the
+self-check.
 
 ## Checkpoints
 
@@ -34,6 +37,8 @@ Set up the Python project scaffold for `trawl` and understand every file we crea
 | Understand imports | Done | Used `from trawl.models import A, B, C` (submodule, multiple names); dedicated deep-dive still pending as [[learning-path/python/lessons/README\|Lesson 0003]]. |
 | Understand `__init__.py` | Done | Holds `__version__`; makes the directory a real package. |
 | Understand `pydantic` models | Done | See [[learning-path/python/lessons/0004-data-models-with-pydantic\|Lesson 0004]]. |
+| Understand custom exceptions | Done | See [[learning-path/python/lessons/0005-exceptions-and-custom-errors\|Lesson 0005]]. |
+| Understand `abc.ABC` / interfaces | Done | See [[learning-path/python/lessons/0007-classes-and-provider-interfaces\|Lesson 0007]]. |
 
 ## Session Log
 
@@ -172,6 +177,51 @@ See [[learning-path/python/lessons/0004-data-models-with-pydantic|Lesson 0004]] 
 - Construct two `RunMetadata` instances and explain, without looking it up, why mutating one's
   `.attempts` list does *not* affect the other.
 - When would splitting `models.py` into a `models/` package actually become worth it?
+
+---
+
+## 2026-07-01 - Errors + Provider Interface (MVP 1 Slice 1 Task 3)
+
+### Built
+
+- `tests/test_errors.py`, then `src/trawl/errors.py`: `TrawlError`, `ConfigError`,
+  `ProviderError` (with secret redaction), `AllProvidersFailed`.
+- `src/trawl/providers/base.py`: `BaseAdapter` (an `abc.ABC` with abstract `search`/`scrape`).
+- `src/trawl/providers/__init__.py`: empty `ADAPTER_REGISTRY` dict, to be filled by concrete
+  adapters in the next slice.
+
+### Learned
+
+- A custom exception hierarchy (`TrawlError` as base) lets callers catch broadly or specifically;
+  see [[learning-path/python/lessons/0005-exceptions-and-custom-errors|Lesson 0005]].
+- `abc.ABC` + `@abstractmethod` turns "every adapter must implement `search`/`scrape`" into an
+  enforced contract instead of a convention — instantiating an incomplete subclass raises
+  `TypeError` immediately; see
+  [[learning-path/python/lessons/0007-classes-and-provider-interfaces|Lesson 0007]].
+- Our own `ruff` line-length rule (100 chars) flagged the reference plan's `ProviderError.__init__`
+  signature as too long — first real example of the linter catching something in code we wrote
+  ourselves, not copied verbatim. Fixed by wrapping the parameter list across multiple lines.
+
+### Syntax Introduced
+
+See Lessons 0005 and 0007 linked above.
+
+### Commands Run
+
+```powershell
+.venv\Scripts\python -m pytest tests\test_errors.py -v
+.venv\Scripts\python -m ruff check .
+```
+
+### Still Confusing
+
+- None outstanding.
+
+### Revision Prompts
+
+- Why does `except TrawlError:` catch both a `ConfigError` and a `ProviderError`?
+- What actually happens, mechanically, if you try to instantiate `BaseAdapter("key")` directly?
+- Why is `capabilities` typed as a `set[str]` rather than a `list[str]`?
 
 ---
 [[learning-path/python/README|Python learning path]]

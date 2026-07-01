@@ -41,6 +41,12 @@ Short definitions for terms encountered while building `trawl`.
 | mutable default argument | A classic Python bug: a mutable default (`[]`, `{}`) is created once at definition time and shared across every instance/call that doesn't override it. Avoided in pydantic with `Field(default_factory=list)`. |
 | collection error    | A pytest failure that happens while *loading* a test file (e.g. a bad import), before any test function actually runs — distinct from a normal test failure inside a running test. |
 | forward reference   | A type hint that refers to a class not yet fully defined (itself, or something later in the file); `from __future__ import annotations` makes this work without manually quoting the type. |
+| exception hierarchy | A tree of custom exception classes (e.g. `TrawlError` -> `ProviderError`) so callers can catch broadly (`except TrawlError`) or specifically (`except ProviderError`). |
+| `abc.ABC`           | Stdlib base class marking a class as abstract — meant to be subclassed, not instantiated directly. |
+| `@abstractmethod`   | Decorator marking a method that every concrete subclass of an `ABC` must override; Python raises `TypeError` at instantiation if one is missing. |
+| interface (informal)| In Python, usually an `ABC` with abstract methods describing a contract — `BaseAdapter` is trawl's provider interface. |
+| class attribute     | A variable defined directly on a class body (e.g. `name: str` set as `name = "firecrawl"`), shared by all instances unless an instance overrides it. Contrast with an instance attribute (`self.api_key = ...`), which belongs to one object only. |
+| set                 | A built-in collection of unique, unordered values; used for `capabilities = {"search", "scrape"}` since membership (`in`), not order or duplicates, is what matters. |
 
 Add terms as soon as they appear in the project.
 

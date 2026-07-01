@@ -34,9 +34,9 @@ Each lesson should answer:
 | 0002 | Tests with `pytest` | Not started |
 | 0003 | Modules, packages, and imports | Not started |
 | 0004 | [[learning-path/python/lessons/0004-data-models-with-pydantic\|Data models with `pydantic`]] | Done |
-| 0005 | Exceptions and custom errors | Not started |
+| 0005 | [[learning-path/python/lessons/0005-exceptions-and-custom-errors\|Exceptions and custom errors]] | Done |
 | 0006 | Config loading | Not started |
-| 0007 | Classes and provider interfaces | Not started |
+| 0007 | [[learning-path/python/lessons/0007-classes-and-provider-interfaces\|Classes and provider interfaces]] | Done |
 | 0008 | Routing and fallback logic | Not started |
 | 0009 | CLI commands with `typer` | Not started |
 | 0010 | MCP server basics | Not started |
