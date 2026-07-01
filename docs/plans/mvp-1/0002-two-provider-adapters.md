@@ -2,7 +2,7 @@
 title: "MVP 1 Slice 2 - Two Provider Adapters Implementation Plan"
 tags:
   - type/project
-  - status/todo
+  - status/evergreen
   - topic/backend
   - topic/ai
   - topic/open-source

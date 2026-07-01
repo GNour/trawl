@@ -2,7 +2,7 @@
 title: "MVP 1 Slice 3 - Local Workload Benchmark Implementation Plan"
 tags:
   - type/project
-  - status/todo
+  - status/evergreen
   - topic/backend
   - topic/ai
   - topic/open-source

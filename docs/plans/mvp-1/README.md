@@ -2,7 +2,7 @@
 title: "MVP 1 Implementation Plans"
 tags:
   - type/project
-  - status/todo
+  - status/evergreen
   - topic/backend
   - topic/ai
   - topic/open-source
@@ -13,6 +13,11 @@ updated: 2026-07-01
 ---
 
 # MVP 1 Implementation Plans
+
+> **Status: implemented.** All four plans below have been built, tested, and verified end to end
+> (clean-venv install, `trawl init`, `trawl bench`). See the
+> [[learning-path/python/00-progress|Python learning path]] for the full build log, including two
+> real bugs found and fixed and one design trade-off resolved along the way.
 
 MVP 1 is the lean open-source version of `trawl`: a local developer tool for routing AI-agent
 search and scrape calls across provider APIs, exposing the same core through CLI and MCP, and

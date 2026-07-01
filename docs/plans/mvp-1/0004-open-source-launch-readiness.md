@@ -2,7 +2,7 @@
 title: "MVP 1 Slice 4 - Open-Source Launch Readiness Implementation Plan"
 tags:
   - type/project
-  - status/todo
+  - status/evergreen
   - topic/backend
   - topic/documentation
   - topic/open-source
