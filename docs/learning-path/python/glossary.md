@@ -65,6 +65,12 @@ Short definitions for terms encountered while building `trawl`.
 | `CliRunner`          | typer/click's test helper for invoking a CLI command in-process (no real subprocess) and inspecting exit code/output. |
 | `FastMCP`            | The `mcp` package's class for building an MCP server; `@mcp.tool()` registers a plain function as a tool callable by an MCP client. |
 | stdio                | Standard input/output — the channel `trawl mcp` uses to talk to an MCP client, instead of a network port. |
+| `httpx`              | Third-party HTTP client library; `httpx.post(url, json=..., timeout=...)` sends a request and returns a `Response` with `.status_code`/`.json()`/`.text`. |
+| `respx`              | Test library that intercepts `httpx` requests inside a `@respx.mock`-decorated test and returns a fake response, so tests never hit the real network. |
+| integration test      | A test that exercises a real external dependency (a live API, a real database) rather than a mock — slower and less deterministic than a unit test, but proves the mocked assumption is actually correct. |
+| contract test         | A test that iterates every implementation of an interface (e.g. every entry in `ADAPTER_REGISTRY`) and checks a shared rule, instead of testing one implementation by name. |
+| `set1 <= set2`        | Subset comparison for Python sets — true if every element of `set1` is also in `set2`. |
+| `pytest.mark.skipif`  | Decorator that skips a test (reported as `SKIPPED`, not failed) when a given condition is true, with a human-readable `reason`. |
 
 Add terms as soon as they appear in the project.
 

@@ -40,10 +40,12 @@ Each lesson should answer:
 | 0008 | [[learning-path/python/lessons/0008-routing-and-fallback-logic\|Routing and fallback logic]] | Done |
 | 0009 | [[learning-path/python/lessons/0009-cli-commands-with-typer\|CLI commands with `typer`]] | Done |
 | 0010 | [[learning-path/python/lessons/0010-mcp-server-basics\|MCP server basics]] | Done |
+| 0011 | [[learning-path/python/lessons/0011-http-adapters-with-httpx-and-respx\|HTTP adapters with `httpx`/`respx`]] | Done |
+| 0012 | [[learning-path/python/lessons/0012-contract-tests-and-conditional-skipping\|Contract tests and conditional skipping]] | Done |
 
 All 10 originally-planned lessons are complete — that was MVP 1 Slice 1 in full. Slices 2-4
-(provider adapters, benchmark, launch readiness) will introduce new concepts (HTTP mocking,
-report rendering, packaging for release) as new numbered lessons starting at 0011.
+(provider adapters, benchmark, launch readiness) introduce new concepts (HTTP mocking, report
+rendering, packaging for release) as new numbered lessons starting at 0011.
 
 Create a new file as each lesson becomes real:
 

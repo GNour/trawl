@@ -381,4 +381,58 @@ See Lessons 0003, 0009, 0010.
   the file?
 
 ---
+
+## 2026-07-01 - Firecrawl + Exa Adapters (MVP 1 Slice 2 complete)
+
+### Built
+
+- `tests/test_adapter_contract.py` — a contract test iterating `ADAPTER_REGISTRY`, written before
+  either adapter existed (failed on `"firecrawl" in ADAPTER_REGISTRY` until Task 2 landed).
+- `src/trawl/providers/firecrawl.py` + `src/trawl/providers/exa.py`: both implement `BaseAdapter`
+  over `httpx`, normalizing provider JSON into `SearchResponse`/`Document`, raising `ProviderError`
+  (with the real HTTP status code) on failure. Both registered in `ADAPTER_REGISTRY`.
+- `tests/providers/test_firecrawl.py`, `tests/providers/test_exa.py` — mocked via `respx`, no real
+  network calls.
+- `tests/providers/test_live_providers.py` — real API calls, gated by `pytest.mark.skipif` on
+  `FIRECRAWL_API_KEY`/`EXA_API_KEY`; confirmed both skip cleanly with no keys set.
+- Verified end to end in a scratch directory: `trawl init` created config listing both real
+  providers; `trawl providers` printed both, unauthenticated but present.
+
+### Learned
+
+- `respx` intercepts `httpx` calls inside a test so adapters can be tested without a real network
+  call or a billed API key — full writeup:
+  [[learning-path/python/lessons/0011-http-adapters-with-httpx-and-respx|Lesson 0011]].
+- A contract test iterates `ADAPTER_REGISTRY.items()` instead of naming each adapter by hand, so it
+  automatically covers any future provider. `pytest.mark.skipif` keeps live, credit-costing tests
+  from ever blocking someone without provider accounts. See
+  [[learning-path/python/lessons/0012-contract-tests-and-conditional-skipping|Lesson 0012]].
+- Both adapters build results defensively (`item.get("title") or item.get("url", "")`, skipping
+  items with no URL) since provider JSON shape isn't something `trawl` can fully guarantee.
+
+### Syntax Introduced
+
+See Lessons 0011 and 0012.
+
+### Commands Run
+
+```powershell
+.venv\Scripts\python -m pytest -v
+.venv\Scripts\python -m ruff check .
+```
+
+### Still Confusing
+
+- None outstanding.
+
+### Revision Prompts
+
+- Why is a "unit test" that calls a real provider API actually an integration test wearing a unit
+  test's clothes — and why does that distinction matter for CI?
+- What would the contract test need to check differently if a future adapter supported a third
+  capability beyond `search`/`scrape`?
+- Trace what happens, step by step, when a provider's HTTP response is a 401 — from `httpx.post`
+  through to what the CLI would eventually print.
+
+---
 [[learning-path/python/README|Python learning path]]
