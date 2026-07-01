@@ -8,7 +8,7 @@ tags:
   - ai/ready
 source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
-updated: 2026-07-01
+updated: 2026-07-02
 ---
 
 # trawl — Documentation
@@ -40,6 +40,10 @@ significant choice — the reasoning, alternatives considered, and consequences.
 ## Plans
 
 Implementation plans live in [[plans/README|`plans/`]] (generated as we break v1 into build slices).
+
+The lean open-source cut shipped separately as **[[plans/mvp-1/README|MVP 1]]** (frozen, verified,
+complete), extended by **[[plans/mvp-1.1/README|MVP 1.1]]** (self-hosted Crawl4AI provider + a new
+`crawl` capability — see [[decisions/0020-crawl4ai-adapter|ADR-0020]]).
 
 ---
 

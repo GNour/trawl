@@ -9,7 +9,7 @@ tags:
   - ai/ready
 source: derived from docs/plans and docs/report/open-source-mvp-product-spec.md
 created: 2026-07-01
-updated: 2026-07-01
+updated: 2026-07-02
 ---
 
 # MVP 1 Implementation Plans
@@ -18,6 +18,12 @@ updated: 2026-07-01
 > (clean-venv install, `trawl init`, `trawl bench`). See the
 > [[learning-path/python/00-progress|Python learning path]] for the full build log, including two
 > real bugs found and fixed and one design trade-off resolved along the way.
+
+> [!info] This directory is a frozen snapshot of what MVP 1 shipped
+> The Definition of Done below (and the "exactly the MVP providers" gate in
+> [[plans/mvp-1/0002-two-provider-adapters|0002]]) describes MVP 1 as verified, not trawl's
+> current state. A third provider and a new `crawl` capability were added afterward — see
+> [[decisions/0020-crawl4ai-adapter|ADR-0020]] and [[plans/mvp-1.1/README|mvp-1.1]].
 
 MVP 1 is the lean open-source version of `trawl`: a local developer tool for routing AI-agent
 search and scrape calls across provider APIs, exposing the same core through CLI and MCP, and

@@ -1,5 +1,11 @@
 # Contributing to trawl
 
+> [!note]
+> The "MVP 1" scope below describes what shipped and was verified as MVP 1. It is not a current
+> ceiling: a third provider and a `crawl` capability were added afterward under explicit approval
+> — see [ADR-0020](docs/decisions/0020-crawl4ai-adapter.md) and
+> [docs/plans/mvp-1.1/](docs/plans/mvp-1.1/README.md).
+
 ## Scope
 
 MVP 1 accepts changes that improve the local open-source developer tool:

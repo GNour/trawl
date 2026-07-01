@@ -16,6 +16,15 @@ updated: 2026-07-02
 > the background research this design builds on (Crawl4AI's license, feature set, and fit for
 > trawl).
 
+> [!info] Scope extended after this spec was written
+> This spec scoped the adapter as **scrape-only** (see "Non-goals" below). A follow-up planning
+> session extended the scope to include basic multi-page crawling, un-deferring trawl's `crawl`
+> capability for this one provider — see
+> [[../../decisions/0020-crawl4ai-adapter|ADR-0020]] and the execution plans in
+> [[../../plans/mvp-1.1/README|docs/plans/mvp-1.1/]]. The config/adapter-contract sections below
+> (optional API key, configurable `base_url`) are unchanged and still accurate; only the
+> scrape-only framing in "Non-goals" and the alternatives section is superseded.
+
 ## Problem
 
 trawl currently has two provider adapters — Firecrawl and Exa — both hosted SaaS APIs that require

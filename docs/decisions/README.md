@@ -7,7 +7,7 @@ tags:
   - ai/ready
 source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
-updated: 2026-07-01
+updated: 2026-07-02
 ---
 
 # Architecture Decision Records
@@ -39,6 +39,7 @@ Format: lightweight [MADR](https://adr.github.io/madr/)-style. Status is `Accept
 | [[decisions/0017-pricing-enforcement|0017]] | Free/Pro tiers; trawl-call metering; signed-lease enforcement | Accepted |
 | [[decisions/0018-name|0018]] | Name the product **trawl** | Accepted |
 | [[decisions/0019-brand-direction|0019]] | Brand direction "Signal" + Converge logo | Accepted |
+| [[decisions/0020-crawl4ai-adapter|0020]] | Add a self-hosted Crawl4AI adapter and un-defer crawl, scoped to it | Accepted |
 
 ---
 [[07-open-questions|← Open questions]] · [[docs/README|Docs index]]
