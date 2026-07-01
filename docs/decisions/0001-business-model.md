@@ -5,7 +5,7 @@ topics: [topic/business]
 ai: [ai/opinion]
 source: "internal — trawl design sessions (2026-06-30)"
 created: 2026-06-30
-updated: 2026-06-30
+updated: 2026-07-01
 ---
 
 # ADR-0001 · Hybrid business model — BYOK + subscription now, managed-resale later

@@ -5,7 +5,7 @@ topics: [topic/backend, topic/ai]
 ai: [ai/ready]
 source: "internal — trawl design sessions (2026-06-30)"
 created: 2026-06-30
-updated: 2026-06-30
+updated: 2026-07-01
 ---
 
 # Slice 1 — Core Engine + CLI + MCP (local-only) Implementation Plan

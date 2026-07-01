@@ -5,7 +5,7 @@ topics: [topic/backend, topic/business]
 ai: [ai/ready]
 source: "internal — trawl design sessions (2026-06-30)"
 created: 2026-06-30
-updated: 2026-06-30
+updated: 2026-07-01
 ---
 
 # Slice 7 — Signed Leases + Free/Pro Enforcement + Stripe Billing Implementation Plan
