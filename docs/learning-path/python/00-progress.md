@@ -48,6 +48,8 @@ self-check.
 | MVP 1 Slice 1 complete | Done | Core engine + CLI + MCP, no cloud dependencies. |
 | MVP 1 Slice 2 complete | Done | Firecrawl + Exa adapters, mocked and live tests. |
 | MVP 1 Slice 3 complete | Done | Local benchmark + `trawl bench` CLI. |
+| MVP 1 Slice 4 complete | Done | README, CONTRIBUTING, LICENSE, CI, launch verification. |
+| **MVP 1 complete** | **Done** | All 4 slices shipped, tested, documented. |
 
 ## Session Log
 
@@ -491,6 +493,66 @@ See [[learning-path/python/lessons/0013-grouping-and-multi-key-sorting|Lesson 00
   forgetting, based on two real occurrences now.
 - Why does `run_benchmark` run every enabled adapter against every item directly, instead of going
   through `PriorityRouter`/`Executor` like `Engine.search`/`.scrape` do?
+
+---
+
+## 2026-07-01 - Launch Readiness + Final Verification (MVP 1 Slice 4 - MVP 1 complete)
+
+### Built
+
+- Real `README.md` (quickstart), `CONTRIBUTING.md`, MIT `LICENSE`, `.github/workflows/ci.yml`
+  (pytest + ruff), `examples/benchmark-report.md`.
+- Ran the plan's actual Definition-of-Done verification: full test suite, a genuinely clean `uv`
+  venv install (`uv pip install --python .venv-check\Scripts\python.exe -e ".[dev]"`), `trawl
+  init` and `trawl bench` from a scratch directory outside the repo.
+
+### Learned
+
+- The clean-venv check surfaced a real usability gap: `trawl init`'s default config enables both
+  providers, and `Engine.from_config` fails immediately on the first missing key — even for
+  `trawl bench` on an empty workload that calls no provider at all. This is the plan's specified
+  fail-fast behavior, not a bug — a genuinely different category from the two config-path bugs in
+  Lesson 0006. Decided *not* to change `engine.py` unilaterally (that's a real product trade-off:
+  fail loud vs. degrade gracefully); documented the actual behavior in the README instead. Full
+  reasoning: [[learning-path/python/lessons/0014-bugs-vs-design-tradeoffs|Lesson 0014]] — this is
+  the most important lesson of the whole MVP 1 build, more about judgment than syntax.
+
+### Syntax Introduced
+
+None new — Slice 4 is packaging/docs/CI, not new Python surface area.
+
+### Commands Run
+
+```powershell
+.venv\Scripts\python -m pytest -v
+.venv\Scripts\python -m ruff check .
+uv venv .venv-check --python 3.13
+uv pip install --python .venv-check\Scripts\python.exe -e ".[dev]"
+.venv-check\Scripts\trawl.exe --help
+.venv-check\Scripts\trawl.exe init
+.venv-check\Scripts\trawl.exe bench workload.json --out report.md
+```
+
+### Still Confusing
+
+- None outstanding.
+
+### Revision Prompts
+
+- Explain the difference between the config-path bugs (Lesson 0006) and the fail-fast provider
+  key behavior (Lesson 0014) in your own words — why does one get fixed directly and the other get
+  documented instead?
+- If you were the maintainer, would you change `Engine.from_config` to skip providers with missing
+  keys instead of raising? Write the trade-off both ways before answering.
+
+## MVP 1 Retrospective
+
+All 4 slices are complete: core engine + CLI + MCP (Slice 1), real provider adapters (Slice 2),
+local benchmark (Slice 3), launch readiness (Slice 4). 30 tests pass, 2 skip cleanly without live
+keys, `ruff check` is clean throughout. 14 lessons cover every new concept introduced along the
+way, plus three real findings (two bugs fixed, one design trade-off flagged rather than fixed) that
+came from actually running the verification steps rather than trusting the plan blindly — arguably
+the most useful habit demonstrated across this whole build.
 
 ---
 [[learning-path/python/README|Python learning path]]

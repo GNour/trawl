@@ -43,6 +43,7 @@ Each lesson should answer:
 | 0011 | [[learning-path/python/lessons/0011-http-adapters-with-httpx-and-respx\|HTTP adapters with `httpx`/`respx`]] | Done |
 | 0012 | [[learning-path/python/lessons/0012-contract-tests-and-conditional-skipping\|Contract tests and conditional skipping]] | Done |
 | 0013 | [[learning-path/python/lessons/0013-grouping-and-multi-key-sorting\|Grouping and multi-key sorting]] | Done |
+| 0014 | [[learning-path/python/lessons/0014-bugs-vs-design-tradeoffs\|Recognizing bugs vs design trade-offs]] | Done |
 
 All 10 originally-planned lessons are complete — that was MVP 1 Slice 1 in full. Slices 2-4
 (provider adapters, benchmark, launch readiness) introduce new concepts (HTTP mocking, report
