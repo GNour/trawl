@@ -8,7 +8,9 @@ from pydantic import BaseModel, Field
 
 from trawl.errors import ConfigError
 
-DEFAULT_CONFIG_PATH = Path.cwd() / "trawl.toml"
+
+def default_config_path() -> Path:
+    return Path.cwd() / "trawl.toml"
 
 
 class ProviderConfig(BaseModel):
@@ -26,8 +28,8 @@ class TrawlConfig(BaseModel):
     routing: RoutingConfig = Field(default_factory=RoutingConfig)
 
 
-def load_config(path: Path | str = DEFAULT_CONFIG_PATH) -> TrawlConfig:
-    config_path = Path(path)
+def load_config(path: Path | str | None = None) -> TrawlConfig:
+    config_path = Path(path) if path is not None else default_config_path()
     if not config_path.exists():
         raise ConfigError(f"config file not found: {config_path}")
     data = tomllib.loads(config_path.read_text(encoding="utf-8"))
