@@ -6,6 +6,7 @@ from pathlib import Path
 
 import typer
 
+from trawl.bench import Workload, render_markdown, run_benchmark
 from trawl.config import default_config_path, load_config
 from trawl.engine import Engine
 
@@ -49,6 +50,15 @@ def providers():
         for name, provider in config.providers.items()
     ]
     typer.echo(json.dumps(rows, indent=2))
+
+
+@app.command()
+def bench(workload_file: Path, out: Path = Path("benchmark-report.md")):
+    engine = _engine()
+    workload = Workload.load(workload_file)
+    result = run_benchmark(workload, engine.adapters)
+    out.write_text(render_markdown(result), encoding="utf-8")
+    typer.echo(f"wrote {out}")
 
 
 @app.command()

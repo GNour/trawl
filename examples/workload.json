@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "search-docs-1",
+      "capability": "search",
+      "input": "OpenAI structured outputs JSON schema docs",
+      "expected_domains": ["openai.com"]
+    },
+    {
+      "id": "scrape-example-1",
+      "capability": "scrape",
+      "input": "https://example.com",
+      "must_include": ["example"]
+    }
+  ]
+}
