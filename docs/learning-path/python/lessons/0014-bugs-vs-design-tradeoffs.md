@@ -49,6 +49,16 @@ written. It is not a bug the way the two `Path.cwd()`-timing issues were.
   through the quickstart understands *why* `trawl bench` might fail before they've set any keys,
   and how to work around it (set a placeholder key, or disable the provider in `trawl.toml`).
 
+### The Decision Got Made
+
+Flagging it was step one, not the end of it. Once asked directly, the answer was: skip providers
+with missing keys instead of failing fast — but *visibly*, not silently. `Engine.from_config` now
+catches `ConfigError` per provider and records it in `engine.skipped` instead of raising; the CLI's
+shared `_engine()` helper prints a `warning: skipping provider '...'` line to stderr for each one,
+and `trawl providers` reports real status (`active`/`skipped`/`disabled`/`unregistered`) instead of
+just echoing declared config. This is the resolution to the "silent degradation can hide a real
+misconfiguration" concern raised above: degrade gracefully, but never *quietly*.
+
 ## What Mistake Should We Avoid?
 
 - Treating "this surprised me" as automatically meaning "this is broken, let me fix it." Two real

@@ -555,4 +555,51 @@ came from actually running the verification steps rather than trusting the plan 
 the most useful habit demonstrated across this whole build.
 
 ---
+
+## 2026-07-01 - Resolving The Flagged Trade-Off: Graceful Provider Skipping
+
+### Built
+
+- `Engine.from_config` now catches `ConfigError` per provider (test-first:
+  `test_engine_skips_provider_with_missing_key`) and records `{name: reason}` in `engine.skipped`
+  instead of raising and aborting the whole engine.
+- `cli.py`'s shared `_engine()` helper prints a `warning: skipping provider '...'` line to stderr
+  per skipped provider — every command that builds an engine (`search`, `scrape`, `providers`,
+  `bench`) inherits this for free.
+- `trawl providers` now reports real status (`active`/`skipped`/`disabled`/`unregistered`) instead
+  of just echoing declared config.
+- Verified end to end: `trawl init` + `trawl bench` on an empty workload with *no* keys set at all
+  now succeeds, printing two clear warnings instead of crashing.
+
+### Learned
+
+- Asked directly, "skip missing-key providers instead of failing fast" was the answer — but the
+  follow-up question ("anything else?") mattered just as much as the fix itself: a silent skip
+  would have traded one bad failure mode (a scary traceback) for a worse, quieter one (a provider
+  silently never being used, with no indication why). Fixed by making the skip loud (stderr
+  warning) rather than silent. This closes the loop on
+  [[learning-path/python/lessons/0014-bugs-vs-design-tradeoffs|Lesson 0014]] — flagging a trade-off
+  isn't the end of the job, it's step one toward a deliberate decision.
+- Debugging the first version of the new CLI test surfaced a real `typer`/Click testing detail:
+  `CliRunner` in this installed version has no `mix_stderr` option — `err=True` output lands in
+  `result.output` directly, no separate stream to check.
+
+### Commands Run
+
+```powershell
+.venv\Scripts\python -m pytest -v
+.venv\Scripts\python -m ruff check .
+```
+
+### Still Confusing
+
+- None outstanding.
+
+### Revision Prompts
+
+- Why does printing the warning inside the shared `_engine()` helper (rather than in each command)
+  matter for keeping `search`/`scrape`/`providers`/`bench` consistent?
+- What would have gone wrong if the skip had been implemented silently, with no warning at all?
+
+---
 [[learning-path/python/README|Python learning path]]

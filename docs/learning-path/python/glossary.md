@@ -75,6 +75,7 @@ Short definitions for terms encountered while building `trawl`.
 | tuple sort key        | Sorting by `key=lambda x: (a, b, c)` compares `a` first, `b` only to break ties on `a`, and so on; negate a numeric field to sort it descending while others stay ascending. |
 | fail fast             | A design choice to raise an error immediately at the first sign of misconfiguration, rather than continuing with degraded/partial behavior. Trade-off: safer against silent misconfiguration, costlier for a workflow that didn't need the misconfigured part. |
 | design trade-off       | A behavior that's working exactly as specified, with a real, known cost — distinct from a bug (behavior that violates what the code was supposed to do). Bugs get fixed directly; trade-offs get documented and left for a product decision. |
+| graceful degradation   | Continuing with reduced functionality (e.g. skipping one misconfigured provider) instead of failing the whole operation — done *visibly* here (a warning per skip), not silently. |
 
 Add terms as soon as they appear in the project.
 
