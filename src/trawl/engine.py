@@ -1,24 +1,36 @@
 from __future__ import annotations
 
 from trawl.config import TrawlConfig, resolve_api_key
+from trawl.errors import ConfigError
 from trawl.executor import Executor
 from trawl.providers import ADAPTER_REGISTRY
 from trawl.routing import PriorityRouter
 
 
 class Engine:
-    def __init__(self, config: TrawlConfig, adapters: dict[str, object]):
+    def __init__(
+        self,
+        config: TrawlConfig,
+        adapters: dict[str, object],
+        skipped: dict[str, str] | None = None,
+    ):
         self.config = config
         self.adapters = adapters
+        self.skipped = skipped or {}
 
     @classmethod
     def from_config(cls, config: TrawlConfig, registry=None):
         registry = registry or ADAPTER_REGISTRY
         adapters = {}
+        skipped = {}
         for name, provider in config.providers.items():
-            if provider.enabled and name in registry:
+            if not provider.enabled or name not in registry:
+                continue
+            try:
                 adapters[name] = registry[name](resolve_api_key(name, provider))
-        return cls(config, adapters)
+            except ConfigError as exc:
+                skipped[name] = str(exc)
+        return cls(config, adapters, skipped)
 
     def provider_capabilities(self) -> dict[str, set[str]]:
         return {name: adapter.capabilities for name, adapter in self.adapters.items()}

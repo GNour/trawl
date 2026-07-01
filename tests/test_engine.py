@@ -29,3 +29,23 @@ def test_engine_builds_from_config(monkeypatch):
     engine = Engine.from_config(config, registry={"fake": FakeAdapter})
 
     assert engine.search("q").provider == "fake"
+
+
+def test_engine_skips_provider_with_missing_key(monkeypatch):
+    monkeypatch.delenv("MISSING_KEY", raising=False)
+    monkeypatch.setenv("FAKE_KEY", "key")
+    config = TrawlConfig(
+        providers={
+            "fake": ProviderConfig(enabled=True, api_key_env="FAKE_KEY"),
+            "unconfigured": ProviderConfig(enabled=True, api_key_env="MISSING_KEY"),
+        },
+        routing=RoutingConfig(search=["unconfigured", "fake"]),
+    )
+
+    engine = Engine.from_config(config, registry={"fake": FakeAdapter, "unconfigured": FakeAdapter})
+
+    assert "unconfigured" not in engine.adapters
+    assert "fake" in engine.adapters
+    assert "unconfigured" in engine.skipped
+    assert "MISSING_KEY" in engine.skipped["unconfigured"]
+    assert engine.search("q").provider == "fake"

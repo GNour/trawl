@@ -14,7 +14,10 @@ app = typer.Typer(no_args_is_help=True)
 
 
 def _engine(config_path: Path | None = None) -> Engine:
-    return Engine.from_config(load_config(config_path))
+    engine = Engine.from_config(load_config(config_path))
+    for name, reason in engine.skipped.items():
+        typer.echo(f"warning: skipping provider '{name}': {reason}", err=True)
+    return engine
 
 
 @app.command()
@@ -44,11 +47,18 @@ def scrape(url: str, provider: str | None = None):
 
 @app.command()
 def providers():
-    config = load_config()
-    rows = [
-        {"provider": name, "enabled": provider.enabled, "api_key_env": provider.api_key_env}
-        for name, provider in config.providers.items()
-    ]
+    engine = _engine()
+    rows = []
+    for name, provider in engine.config.providers.items():
+        if name in engine.adapters:
+            status = "active"
+        elif not provider.enabled:
+            status = "disabled"
+        elif name in engine.skipped:
+            status = "skipped"
+        else:
+            status = "unregistered"
+        rows.append({"provider": name, "status": status, "api_key_env": provider.api_key_env})
     typer.echo(json.dumps(rows, indent=2))
 
 

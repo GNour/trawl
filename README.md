@@ -28,10 +28,10 @@ export FIRECRAWL_API_KEY="..."
 export EXA_API_KEY="..."
 ```
 
-`trawl init` enables both providers by default. Every enabled provider needs its key set — trawl
-fails fast on the first missing one, even for commands (like `trawl bench` on an empty workload)
-that don't end up calling that provider at all. If you only have one provider's key, either set a
-placeholder for the other or edit `trawl.toml` and set that provider's `enabled = false`.
+`trawl init` enables both providers by default. Any enabled provider missing its key is skipped
+with a warning (printed to stderr) rather than blocking the command — run `trawl providers` to see
+which ones are active. If you only have one provider's key, either set the other's env var to a
+placeholder or edit `trawl.toml` and set that provider's `enabled = false`.
 
 On Windows PowerShell:
 
