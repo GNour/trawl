@@ -39,6 +39,8 @@ self-check.
 | Understand `pydantic` models | Done | See [[learning-path/python/lessons/0004-data-models-with-pydantic\|Lesson 0004]]. |
 | Understand custom exceptions | Done | See [[learning-path/python/lessons/0005-exceptions-and-custom-errors\|Lesson 0005]]. |
 | Understand `abc.ABC` / interfaces | Done | See [[learning-path/python/lessons/0007-classes-and-provider-interfaces\|Lesson 0007]]. |
+| Understand pytest fixtures | Done | `tmp_path`, `monkeypatch`, `pytest.raises`; see [[learning-path/python/lessons/0002-tests-with-pytest\|Lesson 0002]]. |
+| Understand config loading (`tomllib`) | Done | See [[learning-path/python/lessons/0006-config-loading\|Lesson 0006]]. |
 
 ## Session Log
 
@@ -222,6 +224,53 @@ See Lessons 0005 and 0007 linked above.
 - Why does `except TrawlError:` catch both a `ConfigError` and a `ProviderError`?
 - What actually happens, mechanically, if you try to instantiate `BaseAdapter("key")` directly?
 - Why is `capabilities` typed as a `set[str]` rather than a `list[str]`?
+
+---
+
+## 2026-07-01 - Local Config Loader (MVP 1 Slice 1 Task 4)
+
+### Built
+
+- `tests/test_config.py` (test-first, first real use of `tmp_path` and `monkeypatch` fixtures).
+- `src/trawl/config.py`: `ProviderConfig`, `RoutingConfig`, `TrawlConfig` (pydantic), `load_config`
+  (reads + validates `trawl.toml` via stdlib `tomllib`), `resolve_api_key` (reads the actual secret
+  from an environment variable named in config, never from the file itself).
+- `examples/trawl.toml` — a sample config with Firecrawl + Exa enabled.
+
+### Learned
+
+- pytest fixtures (`tmp_path`, `monkeypatch`) let tests touch "the real filesystem" / "the real
+  environment" safely and reversibly, instead of hand-rolling setup/teardown. Full writeup:
+  [[learning-path/python/lessons/0002-tests-with-pytest|Lesson 0002]].
+- `trawl.toml` never stores a secret value directly — only the *name* of the environment variable
+  holding it (`api_key_env = "EXA_API_KEY"`). This is the standard "config in repo, secrets in
+  environment" pattern.
+- Found (didn't need to fix, but worth knowing) a subtle gotcha inherited from the plan:
+  `DEFAULT_CONFIG_PATH = Path.cwd() / "trawl.toml"` is computed once, at import time, not per call
+  — same family of bug as a mutable default argument. Detailed in
+  [[learning-path/python/lessons/0006-config-loading|Lesson 0006]].
+
+### Syntax Introduced
+
+See Lessons 0002 and 0006 linked above.
+
+### Commands Run
+
+```powershell
+.venv\Scripts\python -m pytest tests\test_config.py -v
+.venv\Scripts\python -m ruff check .
+```
+
+### Still Confusing
+
+- None outstanding.
+
+### Revision Prompts
+
+- Why does `resolve_api_key` never read a value directly out of `trawl.toml`?
+- What would break, concretely, if `trawl` became a long-running process that changed its working
+  directory after import?
+- What's the practical difference between `tomllib.loads` and `tomllib.load`?
 
 ---
 [[learning-path/python/README|Python learning path]]

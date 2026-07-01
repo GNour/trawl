@@ -47,6 +47,13 @@ Short definitions for terms encountered while building `trawl`.
 | interface (informal)| In Python, usually an `ABC` with abstract methods describing a contract — `BaseAdapter` is trawl's provider interface. |
 | class attribute     | A variable defined directly on a class body (e.g. `name: str` set as `name = "firecrawl"`), shared by all instances unless an instance overrides it. Contrast with an instance attribute (`self.api_key = ...`), which belongs to one object only. |
 | set                 | A built-in collection of unique, unordered values; used for `capabilities = {"search", "scrape"}` since membership (`in`), not order or duplicates, is what matters. |
+| fixture             | A pytest mechanism for injecting prepared state (a temp dir, a patched env var) into a test by naming it as a parameter; set up before the test, cleaned up after. |
+| `tmp_path`          | Built-in pytest fixture providing a fresh, auto-deleted temporary directory per test. |
+| `monkeypatch`       | Built-in pytest fixture for safely patching env vars/attributes for one test, auto-restored afterward. |
+| `pytest.raises`     | Context manager asserting that code inside it raises a given exception type; fails the test if it doesn't. |
+| `tomllib`           | Stdlib TOML parser (Python 3.11+, no extra dependency). `loads` parses a string; `load` reads from an open file. |
+| `model_validate`    | pydantic v2 method to build and validate a model instance from a plain dict, as opposed to passing keyword arguments directly. |
+| 12-factor config    | The pattern of keeping config (which env var holds a key) in the repo, and the actual secret value only in the environment, never committed. |
 
 Add terms as soon as they appear in the project.
 

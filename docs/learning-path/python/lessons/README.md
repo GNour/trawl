@@ -31,11 +31,11 @@ Each lesson should answer:
 | # | Lesson | Status |
 |---|---|---|
 | 0001 | [[learning-path/python/lessons/0001-python-project-scaffold\|Python project scaffold]] | Done |
-| 0002 | Tests with `pytest` | Not started |
+| 0002 | [[learning-path/python/lessons/0002-tests-with-pytest\|Tests with `pytest`]] | Done |
 | 0003 | Modules, packages, and imports | Not started |
 | 0004 | [[learning-path/python/lessons/0004-data-models-with-pydantic\|Data models with `pydantic`]] | Done |
 | 0005 | [[learning-path/python/lessons/0005-exceptions-and-custom-errors\|Exceptions and custom errors]] | Done |
-| 0006 | Config loading | Not started |
+| 0006 | [[learning-path/python/lessons/0006-config-loading\|Config loading]] | Done |
 | 0007 | [[learning-path/python/lessons/0007-classes-and-provider-interfaces\|Classes and provider interfaces]] | Done |
 | 0008 | Routing and fallback logic | Not started |
 | 0009 | CLI commands with `typer` | Not started |
