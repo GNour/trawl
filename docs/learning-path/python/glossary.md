@@ -54,6 +54,10 @@ Short definitions for terms encountered while building `trawl`.
 | `tomllib`           | Stdlib TOML parser (Python 3.11+, no extra dependency). `loads` parses a string; `load` reads from an open file. |
 | `model_validate`    | pydantic v2 method to build and validate a model instance from a plain dict, as opposed to passing keyword arguments directly. |
 | 12-factor config    | The pattern of keeping config (which env var holds a key) in the repo, and the actual secret value only in the environment, never committed. |
+| `dict.get(k, default)` | Dict lookup that returns `default` instead of raising `KeyError` when `k` is missing. |
+| list comprehension  | `[expr for x in iterable if cond]` — builds a new list inline; used throughout `routing.py`. |
+| duck typing          | Python's "if it has the right method, it works" behavior — no `isinstance` check needed, unlike statically-typed languages. Test doubles rely on this. |
+| test double          | A stand-in object (fake, stub, mock) used in tests instead of the real dependency; `FailingAdapter`/`GoodAdapter` are hand-written test doubles. |
 
 Add terms as soon as they appear in the project.
 

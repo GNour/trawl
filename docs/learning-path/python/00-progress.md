@@ -41,6 +41,7 @@ self-check.
 | Understand `abc.ABC` / interfaces | Done | See [[learning-path/python/lessons/0007-classes-and-provider-interfaces\|Lesson 0007]]. |
 | Understand pytest fixtures | Done | `tmp_path`, `monkeypatch`, `pytest.raises`; see [[learning-path/python/lessons/0002-tests-with-pytest\|Lesson 0002]]. |
 | Understand config loading (`tomllib`) | Done | See [[learning-path/python/lessons/0006-config-loading\|Lesson 0006]]. |
+| Understand routing/fallback logic | Done | See [[learning-path/python/lessons/0008-routing-and-fallback-logic\|Lesson 0008]]. |
 
 ## Session Log
 
@@ -271,6 +272,51 @@ See Lessons 0002 and 0006 linked above.
 - What would break, concretely, if `trawl` became a long-running process that changed its working
   directory after import?
 - What's the practical difference between `tomllib.loads` and `tomllib.load`?
+
+---
+
+## 2026-07-01 - Routing + Fallback Executor (MVP 1 Slice 1 Task 5)
+
+### Built
+
+- `tests/test_routing.py`, `src/trawl/routing.py`: `PriorityRouter.plan(...)` — filters providers
+  by capability + enabled status, orders by preference, appends anything eligible-but-unordered.
+- `tests/test_executor.py`, `src/trawl/executor.py`: `Executor.search`/`.scrape` — try each
+  provider in the plan, catch `ProviderError` and fall back, raise `AllProvidersFailed` only after
+  every attempt fails.
+
+### Learned
+
+- The fallback loop only catches the specific `ProviderError` type, on purpose — a real bug inside
+  an adapter should crash loudly, not get silently treated as "provider unavailable."
+  [[learning-path/python/lessons/0008-routing-and-fallback-logic|Lesson 0008]] has the full
+  reasoning plus the `dict.get(key, default)` and list-comprehension syntax used in `plan()`.
+- The test doubles (`FailingAdapter`, `GoodAdapter`) don't subclass `BaseAdapter` and don't need
+  to — `Executor` just calls `.search()` on whatever's in the dict (duck typing). The `ABC` from
+  Lesson 0007 only constrains things that actually inherit from it.
+- pydantic models are mutable by default: the executor sets `response.metadata.attempts` *after*
+  the adapter already returned the object.
+
+### Syntax Introduced
+
+See [[learning-path/python/lessons/0008-routing-and-fallback-logic|Lesson 0008]].
+
+### Commands Run
+
+```powershell
+.venv\Scripts\python -m pytest tests\test_routing.py tests\test_executor.py -v
+.venv\Scripts\python -m ruff check .
+```
+
+### Still Confusing
+
+- None outstanding.
+
+### Revision Prompts
+
+- Why does the fallback loop catch `ProviderError` specifically instead of `Exception`?
+- Why do `FailingAdapter`/`GoodAdapter` work as adapters in tests without subclassing `BaseAdapter`?
+- What does `capabilities.get(name, set())` protect against that `capabilities[name]` wouldn't?
 
 ---
 [[learning-path/python/README|Python learning path]]

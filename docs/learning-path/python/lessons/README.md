@@ -37,7 +37,7 @@ Each lesson should answer:
 | 0005 | [[learning-path/python/lessons/0005-exceptions-and-custom-errors\|Exceptions and custom errors]] | Done |
 | 0006 | [[learning-path/python/lessons/0006-config-loading\|Config loading]] | Done |
 | 0007 | [[learning-path/python/lessons/0007-classes-and-provider-interfaces\|Classes and provider interfaces]] | Done |
-| 0008 | Routing and fallback logic | Not started |
+| 0008 | [[learning-path/python/lessons/0008-routing-and-fallback-logic\|Routing and fallback logic]] | Done |
 | 0009 | CLI commands with `typer` | Not started |
 | 0010 | MCP server basics | Not started |
 
