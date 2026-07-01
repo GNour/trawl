@@ -42,6 +42,10 @@ self-check.
 | Understand pytest fixtures | Done | `tmp_path`, `monkeypatch`, `pytest.raises`; see [[learning-path/python/lessons/0002-tests-with-pytest\|Lesson 0002]]. |
 | Understand config loading (`tomllib`) | Done | See [[learning-path/python/lessons/0006-config-loading\|Lesson 0006]]. |
 | Understand routing/fallback logic | Done | See [[learning-path/python/lessons/0008-routing-and-fallback-logic\|Lesson 0008]]. |
+| Understand the `trawl` import graph | Done | See [[learning-path/python/lessons/0003-modules-packages-and-imports\|Lesson 0003]]. |
+| Understand CLI commands (`typer`) | Done | See [[learning-path/python/lessons/0009-cli-commands-with-typer\|Lesson 0009]]. |
+| Understand MCP server basics | Done | See [[learning-path/python/lessons/0010-mcp-server-basics\|Lesson 0010]]. |
+| MVP 1 Slice 1 complete | Done | Core engine + CLI + MCP, no cloud dependencies. |
 
 ## Session Log
 
@@ -317,6 +321,64 @@ See [[learning-path/python/lessons/0008-routing-and-fallback-logic|Lesson 0008]]
 - Why does the fallback loop catch `ProviderError` specifically instead of `Exception`?
 - Why do `FailingAdapter`/`GoodAdapter` work as adapters in tests without subclassing `BaseAdapter`?
 - What does `capabilities.get(name, set())` protect against that `capabilities[name]` wouldn't?
+
+---
+
+## 2026-07-01 - Engine, CLI, MCP + A Real Bug (MVP 1 Slice 1 Task 6 - Slice 1 complete)
+
+### Built
+
+- `src/trawl/engine.py`: `Engine.from_config` wires config + adapter registry together;
+  `.search`/`.scrape` build a routing plan and hand it to the `Executor`.
+- `src/trawl/cli.py`: `typer` app with `init`, `search`, `scrape`, `providers`, `mcp` commands —
+  all thin wrappers over `Engine`.
+- `src/trawl/mcp_server.py`: `FastMCP` server exposing `search`/`scrape` as MCP tools.
+- `tests/test_engine.py`, `tests/test_cli.py`, `tests/test_mcp_server.py` (the latter written
+  fresh, verifying actual tool registration via `mcp.list_tools()` — the plan listed this file but
+  never filled in its content).
+
+### Learned
+
+- Mapped the full Slice 1 import graph and *why* `models.py`/`errors.py` sit at the bottom
+  importing nothing — see [[learning-path/python/lessons/0003-modules-packages-and-imports|Lesson 0003]].
+- `typer` generates a full CLI (arguments, options, `--help`) from plain type-hinted function
+  signatures; commands stay thin, all real behavior stays in `Engine`. See
+  [[learning-path/python/lessons/0009-cli-commands-with-typer|Lesson 0009]].
+- `FastMCP`'s `@mcp.tool()` registers a function as an MCP tool while leaving it directly callable
+  as normal Python — verified by calling it directly outside of any MCP client. See
+  [[learning-path/python/lessons/0010-mcp-server-basics|Lesson 0010]].
+- **Hit the real bug predicted in Lesson 0006.** `test_cli.py`'s `monkeypatch.chdir(tmp_path)` ran
+  *after* `trawl.config` had already been imported (during pytest collection), so the old
+  `DEFAULT_CONFIG_PATH` module constant had already captured the real repo root. Running the test
+  suite silently wrote an actual `trawl.toml` into the project root. Fixed by turning it into a
+  `default_config_path()` function evaluated at call time everywhere it was used (`config.py` and
+  `cli.py`). Lesson 0006 has been corrected to describe what actually happened instead of a
+  hypothetical.
+
+### Syntax Introduced
+
+See Lessons 0003, 0009, 0010.
+
+### Commands Run
+
+```powershell
+.venv\Scripts\python -m pytest -v
+.venv\Scripts\python -m ruff check .
+.venv\Scripts\trawl.exe --help
+```
+
+### Still Confusing
+
+- None outstanding.
+
+### Revision Prompts
+
+- Walk through, step by step, the exact sequence of events that let `trawl init` write to the real
+  repo root during a test that expected isolation. What is the general lesson, beyond this one bug?
+- Why does `mcp_server.py` return `.model_dump()` while `cli.py` prints `.model_dump_json()`, for
+  what's otherwise the same `Engine` call?
+- Why does `cli.py` import `trawl.mcp_server` *inside* the `mcp()` command instead of at the top of
+  the file?
 
 ---
 [[learning-path/python/README|Python learning path]]

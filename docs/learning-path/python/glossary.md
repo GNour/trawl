@@ -58,6 +58,13 @@ Short definitions for terms encountered while building `trawl`.
 | list comprehension  | `[expr for x in iterable if cond]` — builds a new list inline; used throughout `routing.py`. |
 | duck typing          | Python's "if it has the right method, it works" behavior — no `isinstance` check needed, unlike statically-typed languages. Test doubles rely on this. |
 | test double          | A stand-in object (fake, stub, mock) used in tests instead of the real dependency; `FailingAdapter`/`GoodAdapter` are hand-written test doubles. |
+| import graph         | The dependency structure formed by which modules import which others; a good one has no cycles and puts shared, dependency-free code (`models.py`, `errors.py`) at the bottom. |
+| lazy import          | An `import` written inside a function body instead of at the top of the file, so the cost (and any heavy dependencies) is only paid if that function actually runs. Used for `mcp_server` in `cli.py`. |
+| circular import      | Module A imports module B, which (directly or indirectly) imports module A — usually a sign shared logic belongs somewhere both can import from without looping back. |
+| `typer`              | Third-party library that turns type-hinted Python functions into CLI commands/arguments/options automatically. |
+| `CliRunner`          | typer/click's test helper for invoking a CLI command in-process (no real subprocess) and inspecting exit code/output. |
+| `FastMCP`            | The `mcp` package's class for building an MCP server; `@mcp.tool()` registers a plain function as a tool callable by an MCP client. |
+| stdio                | Standard input/output — the channel `trawl mcp` uses to talk to an MCP client, instead of a network port. |
 
 Add terms as soon as they appear in the project.
 

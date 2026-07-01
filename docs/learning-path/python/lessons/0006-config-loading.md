@@ -59,25 +59,47 @@ def load_config(path: Path | str = DEFAULT_CONFIG_PATH) -> TrawlConfig:
 
 ## What Mistake Should We Avoid?
 
-A subtle one, inherited as-is from the reference plan and worth knowing about even though it's
-not wrong for a short-lived CLI process:
+The original plan (and our first draft of this file) had:
 
 ```python
 DEFAULT_CONFIG_PATH = Path.cwd() / "trawl.toml"
 ```
 
 This line runs **once**, the moment `trawl.config` is first imported — it captures whatever the
-current working directory happens to be *at import time*, not at the time `load_config()` is
-actually called. For a CLI invoked fresh each time (`trawl search ...`), the working directory
-doesn't change mid-process, so this is harmless. But it's the same category of mistake as a mutable
-default argument: a value computed once at definition time, silently assumed to stay in sync with
-something that can change. If `trawl` ever became a long-running process that changed its own
-working directory, `DEFAULT_CONFIG_PATH` would still point at the *original* directory.
+current working directory happens to be *at import time*, not at the time it's actually used.
+Same category of mistake as a mutable default argument: a value computed once at definition time,
+silently assumed to stay in sync with something that can change.
+
+### This Actually Happened
+
+This lesson originally guessed the bug was theoretical — "harmless for a short-lived CLI process."
+That guess was wrong, and it broke real code one task later, in
+[MVP 1 Slice 1 Task 6](0009-cli-commands-with-typer.md): `tests/test_cli.py` calls
+`monkeypatch.chdir(tmp_path)` *inside* the test, expecting `trawl init` to write `trawl.toml` into
+that temp directory. But `trawl.config` (and its `DEFAULT_CONFIG_PATH`) had already been imported
+by pytest during test *collection*, before the test body — and therefore the `chdir` — ever ran.
+The constant had already captured the real repo root. Running the test suite silently wrote a real
+`trawl.toml` into the project root, outside the supposedly isolated `tmp_path`.
+
+Fix: replace the module-level constant with a function evaluated at call time —
+
+```python
+def default_config_path() -> Path:
+    return Path.cwd() / "trawl.toml"
+```
+
+— and update every place that referenced the old constant (`load_config`'s default parameter,
+`cli.py`'s `_engine()` and `init()`) to call the function instead of reading a stale value. The
+general rule this confirms: if a value depends on something that can change during the program's
+life (current directory, current time, an env var), don't compute it once at import/definition
+time — compute it at the moment you actually need it.
 
 ## How Can I Practice It?
 
-- In a scratch script, `import trawl.config`, print `trawl.config.DEFAULT_CONFIG_PATH`, then call
-  `os.chdir(...)` to somewhere else and print it again — confirm it didn't change.
+- Explain, precisely, *why* `monkeypatch.chdir` in the test ran too late to affect
+  `DEFAULT_CONFIG_PATH` — what had to happen first, and in what order, for the bug to occur.
+- Find every other module-level constant in `trawl` computed from something that could change
+  (filesystem state, environment, time) and decide whether each one has the same risk.
 - Write a `trawl.toml` with an unknown key in a `[providers.x]` block and see whether
   `TrawlConfig.model_validate` rejects it or silently ignores it (pydantic's default behavior is
   worth knowing before you rely on it either way).
