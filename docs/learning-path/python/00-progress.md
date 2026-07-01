@@ -46,6 +46,8 @@ self-check.
 | Understand CLI commands (`typer`) | Done | See [[learning-path/python/lessons/0009-cli-commands-with-typer\|Lesson 0009]]. |
 | Understand MCP server basics | Done | See [[learning-path/python/lessons/0010-mcp-server-basics\|Lesson 0010]]. |
 | MVP 1 Slice 1 complete | Done | Core engine + CLI + MCP, no cloud dependencies. |
+| MVP 1 Slice 2 complete | Done | Firecrawl + Exa adapters, mocked and live tests. |
+| MVP 1 Slice 3 complete | Done | Local benchmark + `trawl bench` CLI. |
 
 ## Session Log
 
@@ -433,6 +435,62 @@ See Lessons 0011 and 0012.
   capability beyond `search`/`scrape`?
 - Trace what happens, step by step, when a provider's HTTP response is a 401 — from `httpx.post`
   through to what the CLI would eventually print.
+
+---
+
+## 2026-07-01 - Local Benchmark + `trawl bench` (MVP 1 Slice 3 complete)
+
+### Built
+
+- `src/trawl/bench.py`: `WorkloadItem`/`Workload` (loaded from JSON), `run_benchmark` (runs every
+  enabled adapter against every workload item independently, recording success/latency/domain-hit/
+  must-include-hit), `recommend_routes` (ranks providers per capability), `render_markdown` (writes
+  the full report).
+- `examples/workload.json`, `tests/test_bench.py`, `tests/test_cli_bench.py`, `bench` command in
+  `cli.py`.
+- Verified end to end: ran `trawl bench examples/workload.json --out report.md` against the real
+  Firecrawl/Exa APIs with intentionally-fake keys — got real 401s back, safely reported (no key
+  leaked), correct recommended route ordering.
+
+### Learned
+
+- `dict.setdefault(...).setdefault(...).append(...)` builds a nested `{capability: {provider:
+  [runs]}}` grouping in one line per record — no manual "does this key exist yet" checks. Multi-key
+  sort (`(-successes, latency, name)`) ranks by successes descending, then latency ascending, then
+  name as a deterministic tiebreaker. Full writeup:
+  [[learning-path/python/lessons/0013-grouping-and-multi-key-sorting|Lesson 0013]].
+- **Hit a second occurrence of the config-discovery bug family.** The reference plan's own
+  `test_bench_command_writes_report` never gave `_engine()` a config to find (no `chdir`, no
+  `trawl.toml`), so it would fail with `ConfigError` on any real checkout. Fixed the same way as
+  Lesson 0006's first occurrence: isolate the working directory and provide a config explicitly.
+  Two occurrences was enough to write down as a standing rule in
+  [[learning-path/python/lessons/0006-config-loading|Lesson 0006]]: any test touching
+  `_engine()`/`load_config()` needs to isolate its working directory or pass an explicit path.
+
+### Syntax Introduced
+
+See [[learning-path/python/lessons/0013-grouping-and-multi-key-sorting|Lesson 0013]].
+
+### Commands Run
+
+```powershell
+.venv\Scripts\python -m pytest -v
+.venv\Scripts\python -m ruff check .
+.venv\Scripts\python -m ruff format src\trawl\bench.py tests\test_bench.py
+```
+
+### Still Confusing
+
+- None outstanding.
+
+### Revision Prompts
+
+- Walk through `recommend_routes` by hand for three providers with tied success counts — which one
+  wins, and why?
+- State, as a general rule (not specific to this bug), what class of test setup this codebase keeps
+  forgetting, based on two real occurrences now.
+- Why does `run_benchmark` run every enabled adapter against every item directly, instead of going
+  through `PriorityRouter`/`Executor` like `Engine.search`/`.scrape` do?
 
 ---
 [[learning-path/python/README|Python learning path]]

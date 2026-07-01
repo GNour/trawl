@@ -94,6 +94,19 @@ general rule this confirms: if a value depends on something that can change duri
 life (current directory, current time, an env var), don't compute it once at import/definition
 time — compute it at the moment you actually need it.
 
+### It Happened Again, Differently
+
+[MVP 1 Slice 3](0013-grouping-and-multi-key-sorting.md)'s `test_bench_command_writes_report` hit
+the *same family* of bug from a different angle: the reference plan's test never gave the CLI a
+config to find at all (no `monkeypatch.chdir`, no `trawl.toml` written), so `_engine()` raised
+`ConfigError` and the command exited non-zero instead of writing a report. Different mistake,
+same root cause — a test that implicitly depends on filesystem/working-directory state without
+setting that state up explicitly. Fixed by adding `monkeypatch.chdir(tmp_path)` and writing an
+(empty, since all fields have defaults) `trawl.toml` before invoking the CLI. Two occurrences is
+enough to call this a pattern worth watching for specifically in this codebase: **any test that
+exercises `_engine()`/`load_config()` needs to either isolate the working directory or pass an
+explicit config path.**
+
 ## How Can I Practice It?
 
 - Explain, precisely, *why* `monkeypatch.chdir` in the test ran too late to affect

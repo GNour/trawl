@@ -71,6 +71,8 @@ Short definitions for terms encountered while building `trawl`.
 | contract test         | A test that iterates every implementation of an interface (e.g. every entry in `ADAPTER_REGISTRY`) and checks a shared rule, instead of testing one implementation by name. |
 | `set1 <= set2`        | Subset comparison for Python sets — true if every element of `set1` is also in `set2`. |
 | `pytest.mark.skipif`  | Decorator that skips a test (reported as `SKIPPED`, not failed) when a given condition is true, with a human-readable `reason`. |
+| `dict.setdefault(k, default)` | Returns the existing value for `k` if present; otherwise inserts and returns `default`. Chaining it builds nested grouping structures in one line. |
+| tuple sort key        | Sorting by `key=lambda x: (a, b, c)` compares `a` first, `b` only to break ties on `a`, and so on; negate a numeric field to sort it descending while others stay ascending. |
 
 Add terms as soon as they appear in the project.
 
