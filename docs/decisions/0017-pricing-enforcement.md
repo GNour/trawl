@@ -1,9 +1,12 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/business, topic/system-design]
-ai: [ai/opinion]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0017 · Free/Pro tiers; trawl-call metering; signed-lease enforcement"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/business
+  - topic/system-design
+  - ai/opinion
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -14,8 +17,8 @@ updated: 2026-07-01
 
 ## Context
 We want a Free and Pro tier at launch, with MCP on Free and a hard call-cap on Free — but our
-architecture says the cloud is **never on the hot path** ([ADR-0005](0005-data-path.md)) and
-the client is open/patchable ([ADR-0016](0016-open-core.md)).
+architecture says the cloud is **never on the hot path** ([[decisions/0005-data-path|ADR-0005]]) and
+the client is open/patchable ([[decisions/0016-open-core|ADR-0016]]).
 
 ## Decision
 Meter **trawl's own calls**, independent of provider quotas (Free = capped; Pro = expanded).
@@ -32,4 +35,4 @@ valuable capabilities live **server-side**, so a cracked free client is stuck wi
 ## Consequences
 - Real-enough enforcement without breaking a single architectural principle.
 - Hot path stays 100% local; offline works within the lease window.
-- Exact lease sizes / prices are [open](../07-open-questions.md).
+- Exact lease sizes / prices are [[07-open-questions|open]].

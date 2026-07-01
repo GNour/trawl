@@ -1,9 +1,12 @@
 ---
-status: status/in-progress
-type: type/project
-topics: [topic/business, topic/system-design]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "05 · Roadmap"
+tags:
+  - type/project
+  - status/in-progress
+  - topic/business
+  - topic/system-design
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -41,4 +44,4 @@ So later phases are additive, not rewrites:
   callers.
 
 ---
-[← v1 Scope](04-v1-scope.md) · [Index](README.md) · [Next: Testing →](06-testing.md)
+[[04-v1-scope|← v1 Scope]] · [[docs/README|Index]] · [[06-testing|Next: Testing →]]

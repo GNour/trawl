@@ -1,9 +1,11 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/system-design]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0004 · Primary surface is API + CLI/SDK/MCP; web app is a control panel"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/system-design
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -14,7 +16,7 @@ updated: 2026-07-01
 
 ## Context
 trawl has multiple possible surfaces (CLI, SDK, HTTP, MCP, web app). A v1 needs a clear center
-of gravity, matched to the [ICP](0014-icp.md).
+of gravity, matched to the [[decisions/0014-icp|ICP]].
 
 ## Decision
 The product **is** the unified **API + CLI/SDK + MCP**. The **web app is a thin control panel**
@@ -27,4 +29,4 @@ The product **is** the unified **API + CLI/SDK + MCP**. The **web app is a thin 
 ## Consequences
 - Fastest path to "install one tool, get all providers."
 - Routing intelligence compounds fastest under machine/API traffic.
-- See [ADR-0007](0007-engine-form-factor.md) for how the surfaces share one engine.
+- See [[decisions/0007-engine-form-factor|ADR-0007]] for how the surfaces share one engine.

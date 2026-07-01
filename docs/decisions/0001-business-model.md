@@ -1,9 +1,11 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/business]
-ai: [ai/opinion]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0001 · Hybrid business model — BYOK + subscription now, managed-resale later"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/business
+  - ai/opinion
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -28,5 +30,5 @@ day one so a **managed-resale tier** can bolt on later for providers whose terms
 ## Consequences
 - v1 has zero resale/ToS risk and never touches provider billing.
 - Metering must be first-class immediately (it's the resale seam).
-- Per-call margin is deferred to Phase 3. See [Roadmap](../05-roadmap.md),
-  [Strategy](../01-strategy.md).
+- Per-call margin is deferred to Phase 3. See [[05-roadmap|Roadmap]],
+  [[01-strategy|Strategy]].

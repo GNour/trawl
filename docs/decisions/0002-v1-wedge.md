@@ -1,9 +1,12 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/system-design, topic/business]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0002 · v1 wedge is search + scrape"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/system-design
+  - topic/business
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -27,5 +30,5 @@ one-call "search then fetch full clean content."
 
 ## Consequences
 - Targets the highest-frequency agentic loop and the worst schema fragmentation.
-- Natural entry point for AI/RAG developers (the [ICP](0014-icp.md)).
-- Crawl and deep research are explicitly deferred. See [v1 Scope](../04-v1-scope.md).
+- Natural entry point for AI/RAG developers (the [[decisions/0014-icp|ICP]]).
+- Crawl and deep research are explicitly deferred. See [[04-v1-scope|v1 Scope]].

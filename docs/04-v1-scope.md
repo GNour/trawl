@@ -1,9 +1,12 @@
 ---
-status: status/in-progress
-type: type/project
-topics: [topic/system-design, topic/business]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "04 · v1 / MVP scope cut"
+tags:
+  - type/project
+  - status/in-progress
+  - topic/system-design
+  - topic/business
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -20,7 +23,7 @@ plus a frictionless multi-provider experience is enough to earn developer adopti
   w/ fallback, local config/key store, quota tracker, usage reporter.
 - **Launch providers (4):** **Firecrawl, Exa, Tavily, + one SERP (Serper)** — covering
   full-content, semantic, citation, and raw SERP. More follow once the adapter contract is
-  proven (and the community contributes the long tail — see [open-core](01-strategy.md#distribution--open-core)).
+  proven (and the community contributes the long tail — see [[01-strategy#Distribution — open-core|open-core]]).
 - **Capabilities:** **search + scrape combo** only.
 - **Surfaces:** CLI + Python SDK + `trawl serve` (**HTTP + MCP**).
 - **Hero deliverable — offline eval harness + public benchmark:** golden query sets per
@@ -38,13 +41,13 @@ Crawl · scheduled deep research · `LLMStrategy` / categorized smart-search · 
 categories as a routing input · second-brain result storage + reports · OAuth "connect"
 onboarding · managed-resale tier · team / multi-seat · non-Python SDKs.
 
-See the [Roadmap](05-roadmap.md) for when these land.
+See the [[05-roadmap|Roadmap]] for when these land.
 
 ## Pricing
 
 BYOK means no per-call markup in v1; revenue comes from the **subscription**, metered on
 **trawl's own calls** (independent of provider quotas). See
-[ADR-0017](decisions/0017-pricing-enforcement.md).
+[[decisions/0017-pricing-enforcement|ADR-0017]].
 
 - **Free tier** — capped trawl-calls/month (enforced even when provider limits aren't reached),
   **MCP included**, basic local routing, the free-tier-drainer (top-of-funnel).
@@ -55,8 +58,8 @@ BYOK means no per-call markup in v1; revenue comes from the **subscription**, me
   server-side, so a cracked free client is stuck with dumb local routing.
 
 Per-call margin arrives with the **managed-resale tier (Phase 3)**, positioned as the
-convenience/overflow valve — not price arbitrage. Exact numbers are [open](07-open-questions.md)
+convenience/overflow valve — not price arbitrage. Exact numbers are [[07-open-questions|open]]
 and the architecture doesn't depend on them.
 
 ---
-[← Architecture](03-architecture.md) · [Index](README.md) · [Next: Roadmap →](05-roadmap.md)
+[[03-architecture|← Architecture]] · [[docs/README|Index]] · [[05-roadmap|Next: Roadmap →]]

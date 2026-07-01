@@ -1,9 +1,12 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/frontend, topic/business]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "Slice 8 — Next.js Dashboard Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/frontend
+  - topic/business
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -12,7 +15,7 @@ updated: 2026-07-01
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship the control-panel web app ([ADR-0004](../decisions/0004-surface.md)): the guided **setup wizard** (deep-link → paste → "Test key" → toggle), **provider ordering + quota caps**, **usage analytics**, and **billing/upgrade** — all against the Slice 3/5/7 control-plane APIs, in the trawl brand ([02-brand](../02-brand.md)).
+**Goal:** Ship the control-panel web app ([[decisions/0004-surface|ADR-0004]]): the guided **setup wizard** (deep-link → paste → "Test key" → toggle), **provider ordering + quota caps**, **usage analytics**, and **billing/upgrade** — all against the Slice 3/5/7 control-plane APIs, in the trawl brand ([[02-brand]]).
 
 **Architecture:** A separate **Next.js (App Router) + TypeScript + Tailwind v4** app in `dashboard/`, talking to the control plane over HTTP with a bearer trawl token (stored in `localStorage` for v1; OAuth later). The load-bearing seam is a **typed API client** (`lib/api.ts`) — every page/component calls it, and every test mocks it, so UI logic is tested without a live backend. A small **cloud addition** persists per-provider quota caps so the dashboard's edits flow through `/v1/sync` to the engine's `QuotaAwareStrategy` (Slice 5), closing the loop.
 
@@ -1120,11 +1123,11 @@ git commit -m "docs(dashboard): dev + e2e smoke instructions; link from root REA
 
 ## Self-review notes (author checklist run against the spec)
 
-- **Spec coverage:** setup wizard (deep-link + paste + Test-key + toggle) ✓ (Task 4), provider ordering ✓ (Task 5), quota caps ✓ (Tasks 1, 4), usage analytics ✓ (Task 6), billing/upgrade ✓ (Task 6), login ✓ (Task 6). Matches [02-brand](../02-brand.md) direction and the Dashboard row in [04-v1-scope](../04-v1-scope.md).
+- **Spec coverage:** setup wizard (deep-link + paste + Test-key + toggle) ✓ (Task 4), provider ordering ✓ (Task 5), quota caps ✓ (Tasks 1, 4), usage analytics ✓ (Task 6), billing/upgrade ✓ (Task 6), login ✓ (Task 6). Matches [[02-brand]] direction and the Dashboard row in [[04-v1-scope]].
 - **Placeholder scan:** none — every config/component/test is complete.
 - **Type/contract consistency:** `lib/api.ts` types (`Provider`, `TestResult`, `UsageRow`) and endpoints match the cloud responses from Slices 3/5/7 (incl. the quota fields added in Task 1); components consume only `api.*`, so every test mocks that one seam.
 - **Loop closure:** Task 1 adds the missing cloud persistence + sync + `from_synced` mapping so a dashboard-set quota cap actually reaches `QuotaAwareStrategy` — the one gap between Slice 5 (client-only quota) and a cloud-managed setup.
 - **Known follow-ups (flagged, not blocking):** browser OAuth login (v1 uses token/register), CORS middleware on the control plane, and pointer drag-and-drop via `@dnd-kit` layered over the pure `move()` helper.
 
 ---
-[Plans index](README.md) · [Slice 7](0007-slice-7-leases-billing.md) · [Brand](../02-brand.md) · [ADR-0004](../decisions/0004-surface.md)
+[[plans/README|Plans index]] · [[plans/0007-slice-7-leases-billing|Slice 7]] · [[02-brand|Brand]] · [[decisions/0004-surface|ADR-0004]]

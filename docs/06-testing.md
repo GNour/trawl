@@ -1,9 +1,12 @@
 ---
-status: status/in-progress
-type: type/doc
-topics: [topic/backend, topic/system-design]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "06 · Testing strategy"
+tags:
+  - type/doc
+  - status/in-progress
+  - topic/backend
+  - topic/system-design
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -33,7 +36,7 @@ contract tests. Network is mocked everywhere except a single end-to-end happy pa
 
 Across multiple machines the count is **eventually consistent**, so in rare cases a user may
 spill a handful of calls past a free cap. Accepted trade-off for free-tier optimization — it
-keeps the cloud off the critical path. See [Architecture → error handling](03-architecture.md#error-handling--resilience).
+keeps the cloud off the critical path. See [[03-architecture#Error handling & resilience|Architecture → error handling]].
 
 ---
-[← Roadmap](05-roadmap.md) · [Index](README.md) · [Next: Open questions →](07-open-questions.md)
+[[05-roadmap|← Roadmap]] · [[docs/README|Index]] · [[07-open-questions|Next: Open questions →]]

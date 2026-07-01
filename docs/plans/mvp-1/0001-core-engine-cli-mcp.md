@@ -1,9 +1,13 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend, topic/ai, topic/open-source]
-ai: [ai/ready]
-source: "derived from docs/plans/0001-slice-1-core-cli-mcp.md and MVP product spec"
+title: "MVP 1 Slice 1 - Core Engine + CLI + MCP Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/ai
+  - topic/open-source
+  - ai/ready
+source: derived from docs/plans/0001-slice-1-core-cli-mcp.md and MVP product spec
 created: 2026-07-01
 updated: 2026-07-01
 ---
@@ -22,9 +26,9 @@ with fallback. CLI and MCP are thin surfaces over the same engine.
 **Tech Stack:** Python 3.11+, `pydantic` v2, `httpx`, `typer`, `mcp` FastMCP, `pytest`,
 `pytest-mock`, `respx`, `hatchling`, stdlib `tomllib`.
 
-**Derived From:** [Slice 1 - Core Engine + CLI + MCP](../0001-slice-1-core-cli-mcp.md), trimmed
+**Derived From:** [[plans/0001-slice-1-core-cli-mcp|Slice 1 - Core Engine + CLI + MCP]], trimmed
 for the open-source MVP. Unlike the original Slice 1, this plan does not require a first real
-provider; real providers land in [MVP 1 Slice 2](0002-two-provider-adapters.md).
+provider; real providers land in [[plans/mvp-1/0002-two-provider-adapters|MVP 1 Slice 2]].
 
 ---
 
@@ -899,4 +903,4 @@ git commit -m "feat(mvp): add engine cli and mcp surface"
 - No cloud, auth, billing, telemetry upload, dashboard, or provider-specific code is included.
 
 ---
-[MVP 1 index](README.md) - [Next: Provider adapters](0002-two-provider-adapters.md)
+[[plans/mvp-1/README|MVP 1 index]] - [[plans/mvp-1/0002-two-provider-adapters|Next: Provider adapters]]

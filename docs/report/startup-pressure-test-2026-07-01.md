@@ -1,3 +1,18 @@
+---
+title: "Startup Pressure Test: trawl"
+tags:
+  - type/research
+  - status/review
+  - topic/business
+  - topic/ai
+  - topic/open-source
+  - ai/source-backed
+  - ai/opinion
+source: startup pressure test with external evidence checked 2026-07-01
+created: 2026-07-01
+updated: 2026-07-01
+---
+
 # Startup Pressure Test: trawl
 
 Date: 2026-07-01

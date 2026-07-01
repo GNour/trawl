@@ -1,9 +1,12 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/system-design, topic/backend]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0003 · Policy-based routing via a pluggable strategy interface"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/system-design
+  - topic/backend
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -29,5 +32,5 @@ in the v1 hot path.**
 
 ## Consequences
 - Deterministic, explainable routing now; future intelligence without refactoring callers.
-- The strategy interface is a load-bearing seam. See [Architecture](../03-architecture.md),
-  [ADR-0010](0010-quota-routing.md), [ADR-0013](0013-quality-signal.md).
+- The strategy interface is a load-bearing seam. See [[03-architecture|Architecture]],
+  [[decisions/0010-quota-routing|ADR-0010]], [[decisions/0013-quality-signal|ADR-0013]].

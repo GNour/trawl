@@ -1,9 +1,12 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/system-design, topic/cybersecurity]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0008 · Server-side envelope encryption for provider keys"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/system-design
+  - topic/cybersecurity
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -31,4 +34,4 @@ only for explicit actions (sync-down, "test key", and future managed-resale). De
 - Enables "test key" validation now and managed-resale later.
 - The cloud carries credential-custody responsibility; encryption + access discipline is
   mandatory. The privacy crown jewel (results never leave the machine) is unaffected — only
-  **keys** live in the cloud. See [ADR-0005](0005-data-path.md), [ADR-0012](0012-telemetry.md).
+  **keys** live in the cloud. See [[decisions/0005-data-path|ADR-0005]], [[decisions/0012-telemetry|ADR-0012]].

@@ -1,9 +1,11 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/system-design]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0009 · Guided web wizard + sync-down onboarding"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/system-design
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -30,4 +32,4 @@ user manages day-to-day is the **trawl token**.
 
 ## Consequences
 - Set-up-once, sync-everywhere; provider keys are set-and-forget.
-- "One master key" reframed as the [managed-resale north star](../05-roadmap.md), not v1.
+- "One master key" reframed as the [[05-roadmap|managed-resale north star]], not v1.

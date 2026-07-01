@@ -1,9 +1,11 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/business]
-ai: [ai/opinion]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0015 · Sell intelligence + reliability; resale as overflow valve"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/business
+  - ai/opinion
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -31,4 +33,4 @@ with managed credits, zero new signups" — selling convenience, **not** price a
 ## Consequences
 - Turns the cannibalization contradiction into a coherent funnel.
 - Core mental model: *we are the smartest and most reliable, not the cheapest.* See
-  [Pricing](../04-v1-scope.md#pricing), [ADR-0017](0017-pricing-enforcement.md).
+  [[04-v1-scope#Pricing|Pricing]], [[decisions/0017-pricing-enforcement|ADR-0017]].

@@ -1,9 +1,13 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/ai, topic/system-design, topic/cybersecurity]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0012 · Signals-not-content telemetry; privacy-max vs intelligence tiers"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/ai
+  - topic/system-design
+  - topic/cybersecurity
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -13,7 +17,7 @@ updated: 2026-07-01
 **Status:** Accepted · **Date:** 2026-06-30
 
 ## Context
-The routing-intelligence moat ([ADR-0011](0011-moat.md)) needs cross-user data, which collides
+The routing-intelligence moat ([[decisions/0011-moat|ADR-0011]]) needs cross-user data, which collides
 with the privacy promise "results never touch our servers."
 
 ## Decision
@@ -32,4 +36,4 @@ brain); default to intelligence.
 ## Consequences
 - Marketing weapon: "smart routing that learns, without harvesting your data."
 - The routing model trains on signals (weaker than full content); the quality-feedback loop
-  recovers most of it. See [ADR-0013](0013-quality-signal.md).
+  recovers most of it. See [[decisions/0013-quality-signal|ADR-0013]].

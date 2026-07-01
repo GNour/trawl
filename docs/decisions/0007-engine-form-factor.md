@@ -1,9 +1,12 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/system-design, topic/backend]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0007 · Engine = library + CLI + `serve` (HTTP + MCP) over one core"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/system-design
+  - topic/backend
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -28,4 +31,4 @@ agent workloads. Zero logic duplication.
 ## Consequences
 - Easy `pipx install` first run **and** a drop-in MCP/HTTP endpoint — "add one MCP server, get
   all providers behind smart routing."
-- Build order: core lib + CLI → SDK → `serve`. See [Architecture](../03-architecture.md).
+- Build order: core lib + CLI → SDK → `serve`. See [[03-architecture|Architecture]].

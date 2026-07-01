@@ -1,9 +1,12 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/business, topic/writing]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0019 · Brand direction \"Signal\" + Converge logo"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/business
+  - topic/writing
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -13,7 +16,7 @@ updated: 2026-07-01
 **Status:** Accepted · **Date:** 2026-06-30
 
 ## Context
-With the name [trawl](0018-name.md) chosen, the visual identity needs to reinforce the
+With the name [[decisions/0018-name|trawl]] chosen, the visual identity needs to reinforce the
 positioning — and our ICP is developers who read aesthetics as credibility signals.
 
 ## Decision
@@ -29,4 +32,4 @@ Hero tagline: *"Every source. Routed to the best one."*
 
 ## Consequences
 - The logo is a literal picture of the moat (many sources → the best one).
-- Developer-infra credibility + intelligence-forward. See [Brand](../02-brand.md).
+- Developer-infra credibility + intelligence-forward. See [[02-brand|Brand]].

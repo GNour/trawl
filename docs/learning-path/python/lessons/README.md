@@ -1,0 +1,53 @@
+---
+title: "Lessons"
+tags:
+  - type/learning-path
+  - status/in-progress
+  - topic/python
+  - topic/backend
+  - ai/ready
+source: trawl MVP 1 mentoring sessions
+created: 2026-07-01
+updated: 2026-07-01
+---
+
+# Lessons
+
+Numbered lessons live here. Each lesson should focus on one concept introduced while building
+`trawl`.
+
+## Lesson Format
+
+Each lesson should answer:
+
+- What is the concept?
+- Why do we need it in `trawl`?
+- What syntax did we use?
+- What mistake should we avoid?
+- How can I practice it?
+
+## Planned Lessons
+
+| # | Lesson | Status |
+|---|---|---|
+| 0001 | Python project scaffold | Not started |
+| 0002 | Tests with `pytest` | Not started |
+| 0003 | Modules, packages, and imports | Not started |
+| 0004 | Data models with `pydantic` | Not started |
+| 0005 | Exceptions and custom errors | Not started |
+| 0006 | Config loading | Not started |
+| 0007 | Classes and provider interfaces | Not started |
+| 0008 | Routing and fallback logic | Not started |
+| 0009 | CLI commands with `typer` | Not started |
+| 0010 | MCP server basics | Not started |
+
+Create a new file as each lesson becomes real:
+
+```text
+0001-python-project-scaffold.md
+0002-pytest-basics.md
+0003-modules-packages-imports.md
+```
+
+---
+[[learning-path/python/README|Python learning path]]

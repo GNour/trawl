@@ -1,9 +1,12 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/system-design, topic/backend]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0005 · Local hot path + cloud control plane"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/system-design
+  - topic/backend
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -28,6 +31,6 @@ is the only mode that routes through the cloud.
 - **User chooses per environment** — flexible, but doubles v1 surface area.
 
 ## Consequences
-- Best BYOK privacy story; raw results never touch our servers (see [ADR-0012](0012-telemetry.md)).
+- Best BYOK privacy story; raw results never touch our servers (see [[decisions/0012-telemetry|ADR-0012]]).
 - Quota counts are eventually consistent across devices (accepted). See
-  [Architecture](../03-architecture.md), [Testing](../06-testing.md).
+  [[03-architecture|Architecture]], [[06-testing|Testing]].

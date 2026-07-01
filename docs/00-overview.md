@@ -1,9 +1,12 @@
 ---
-status: status/in-progress
-type: type/project
-topics: [topic/ai, topic/business]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "00 · Overview"
+tags:
+  - type/project
+  - status/in-progress
+  - topic/ai
+  - topic/business
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -48,8 +51,8 @@ scrape** wedge, **policy-based routing**, and an **API/CLI/MCP-first** surface. 
 deliverable is **benchmark-backed smart routing**. Everything else — crawl, scheduled deep
 research, the "second brain", managed resale — is designed-for but built later.
 
-See [Strategy](01-strategy.md) for the *why*, [Architecture](03-architecture.md) for the
-*how*, and [v1 Scope](04-v1-scope.md) for exactly what ships first.
+See [[01-strategy|Strategy]] for the *why*, [[03-architecture|Architecture]] for the
+*how*, and [[04-v1-scope|v1 Scope]] for exactly what ships first.
 
 ---
-[Index](README.md) · [Next: Strategy →](01-strategy.md)
+[[docs/README|Index]] · [[01-strategy|Next: Strategy →]]

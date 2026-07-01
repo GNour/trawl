@@ -1,9 +1,13 @@
 ---
-status: status/in-progress
-type: type/doc
-topics: [topic/system-design, topic/backend, topic/ai]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "03 · Architecture"
+tags:
+  - type/doc
+  - status/in-progress
+  - topic/system-design
+  - topic/backend
+  - topic/ai
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -14,7 +18,7 @@ updated: 2026-07-01
 
 trawl cleanly separates a **local data plane** (where calls execute) from a **cloud control
 plane** (config, metering, billing). The control plane is **never** on the hot path. See
-[ADR-0005](decisions/0005-data-path.md).
+[[decisions/0005-data-path|ADR-0005]].
 
 ```
 ┌─────────────────────── User's machine (DATA PLANE) ───────────────────────┐
@@ -36,7 +40,7 @@ plane** (config, metering, billing). The control plane is **never** on the hot p
   config/keys → applies routing policy → calls provider adapter(s) → normalizes → emits a
   usage event. **Raw queries and results stay local.**
 - **Control plane (cloud — Python/FastAPI + Postgres):** account/auth, trawl-token issuance,
-  config/key custody (envelope-encrypted — see [ADR-0008](decisions/0008-key-custody.md)),
+  config/key custody (envelope-encrypted — see [[decisions/0008-key-custody|ADR-0008]]),
   policy storage + sync, usage/signal ingestion + metering, signed allowance leases, the
   benchmark pipeline, billing, and the dashboard. The only future case where a call routes
   *through* the cloud is managed-resale.
@@ -55,7 +59,7 @@ plane** (config, metering, billing). The control plane is **never** on the hot p
 3. **Router (strategy interface)** — request + policy + quota state → ordered provider plan.
    v1 ships `PriorityStrategy`, `QuotaAwareStrategy`, and `QualityStrategy` (benchmark-informed
    defaults). `LLMStrategy` slots in later behind the same interface. **No LLM in the hot path.**
-   See [ADR-0003](decisions/0003-routing.md), [ADR-0010](decisions/0010-quota-routing.md).
+   See [[decisions/0003-routing|ADR-0003]], [[decisions/0010-quota-routing|ADR-0010]].
 4. **Quota tracker** — local counter (offline-safe) + synced cross-device aggregate. Skips /
    demotes over-quota providers for the current window; they return on reset.
 5. **Executor** — runs the plan: call → on failure/timeout fall back → normalize → return.
@@ -64,7 +68,7 @@ plane** (config, metering, billing). The control plane is **never** on the hot p
 7. **Usage reporter** — buffers usage events + derived signals; offline-tolerant; never blocks.
 
 ### Surfaces (thin shells over the engine)
-See [ADR-0004](decisions/0004-surface.md), [ADR-0007](decisions/0007-engine-form-factor.md).
+See [[decisions/0004-surface|ADR-0004]], [[decisions/0007-engine-form-factor|ADR-0007]].
 
 8. **CLI** (`trawl`) — `login`, `sync`, `search`, `scrape`, `status`, `serve`.
 9. **Python SDK** — `Client` wrapping the same engine in-process.
@@ -81,13 +85,13 @@ See [ADR-0004](decisions/0004-surface.md), [ADR-0007](decisions/0007-engine-form
 13. **Metering & signals** — ingests usage events + derived signals; aggregates for dashboards,
     leases, and the routing-intelligence model.
 14. **Benchmark pipeline** — runs offline evals, publishes the public benchmark, derives routing
-    defaults. See [ADR-0013](decisions/0013-quality-signal.md).
+    defaults. See [[decisions/0013-quality-signal|ADR-0013]].
 15. **Billing** — Stripe subscriptions; **signed allowance leases**.
 
 ### Dashboard (Next.js)
 16. **Setup wizard** (deep-link + paste + "Test key" validate), **provider toggles + drag-order
     + quota caps**, usage analytics, billing, token management. See
-    [ADR-0009](decisions/0009-onboarding.md).
+    [[decisions/0009-onboarding|ADR-0009]].
 
 **Load-bearing principle:** the engine is a pure library; every surface is a thin shell over
 it; every provider is an isolated adapter behind one interface. Add providers and surfaces
@@ -133,4 +137,4 @@ Results return locally; only the usage event / derived signal goes to the cloud.
 > the cloud block a local call.
 
 ---
-[← Brand](02-brand.md) · [Index](README.md) · [Next: v1 Scope →](04-v1-scope.md)
+[[02-brand|← Brand]] · [[docs/README|Index]] · [[04-v1-scope|Next: v1 Scope →]]

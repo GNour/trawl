@@ -1,9 +1,12 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend, topic/cybersecurity]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "Slice 3 — Control Plane I (auth, keys, sync) Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/cybersecurity
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -14,13 +17,13 @@ updated: 2026-07-01
 
 **Goal:** Stand up the **cloud control plane**: a FastAPI service where a user registers (gets a trawl token), stores provider API keys **envelope-encrypted at rest**, validates them ("test key"), sets routing order, and pulls everything back via a **sync** endpoint — the data the local engine will consume in Slice 4.
 
-**Architecture:** A separate package `trawl_cloud` (FastAPI + SQLModel/SQLite in dev, Postgres in prod). Provider secrets are encrypted via a `KeyManager` abstraction (local Fernet impl now; real KMS later — see [ADR-0008](../decisions/0008-key-custody.md)). Auth is a bearer **trawl token** (random secret; only its SHA-256 hash is stored). The "test key" probe **reuses the open-core `trawl` adapters** to validate a credential against the live provider. The control plane is **not** on the hot path ([ADR-0005](../decisions/0005-data-path.md)); it serves config, not searches.
+**Architecture:** A separate package `trawl_cloud` (FastAPI + SQLModel/SQLite in dev, Postgres in prod). Provider secrets are encrypted via a `KeyManager` abstraction (local Fernet impl now; real KMS later — see [[decisions/0008-key-custody|ADR-0008]]). Auth is a bearer **trawl token** (random secret; only its SHA-256 hash is stored). The "test key" probe **reuses the open-core `trawl` adapters** to validate a credential against the live provider. The control plane is **not** on the hot path ([[decisions/0005-data-path|ADR-0005]]); it serves config, not searches.
 
 **Tech Stack:** Python 3.11+, FastAPI (already a dep), **SQLModel** (SQLAlchemy 2 + pydantic), **cryptography** (Fernet), `pytest` + FastAPI `TestClient`. Depends on the open-core `trawl` package for the test-key probe.
 
-**Prerequisite:** [Slice 1](0001-slice-1-core-cli-mcp.md) and [Slice 2](0002-slice-2-providers-http.md) implemented (the cloud imports `trawl.adapters`).
+**Prerequisite:** [[plans/0001-slice-1-core-cli-mcp|Slice 1]] and [[plans/0002-slice-2-providers-http|Slice 2]] implemented (the cloud imports `trawl.adapters`).
 
-**Scope note:** Control Plane I only. Out of scope (later slices): `trawl login`/client sync wiring (Slice 4), quota aggregate, signed leases + billing (Slice 7), dashboard UI (Slice 8), OAuth login, real cloud KMS, multi-seat/teams. Per [ADR-0016](../decisions/0016-open-core.md) the control plane is the **closed/cloud** component; it lives in `trawl_cloud/` here for development and would move to a private repo before any public open-core release.
+**Scope note:** Control Plane I only. Out of scope (later slices): `trawl login`/client sync wiring (Slice 4), quota aggregate, signed leases + billing (Slice 7), dashboard UI (Slice 8), OAuth login, real cloud KMS, multi-seat/teams. Per [[decisions/0016-open-core|ADR-0016]] the control plane is the **closed/cloud** component; it lives in `trawl_cloud/` here for development and would move to a private repo before any public open-core release.
 
 ---
 
@@ -999,11 +1002,11 @@ git commit -m "feat(cloud): sync endpoint returning decrypted config; full e2e"
 
 ## Self-review notes (author checklist run against the spec)
 
-- **Spec coverage:** auth + trawl-token ✓ (Task 4); config/key service envelope-encrypted ✓ (Tasks 1, 5); "test key" ✓ (Task 6); routing storage ✓ (Task 7); **sync** ✓ (Task 8). Matches the control-plane items in [03-architecture](../03-architecture.md) §"Control plane" and [04-v1-scope](../04-v1-scope.md).
+- **Spec coverage:** auth + trawl-token ✓ (Task 4); config/key service envelope-encrypted ✓ (Tasks 1, 5); "test key" ✓ (Task 6); routing storage ✓ (Task 7); **sync** ✓ (Task 8). Matches the control-plane items in [[03-architecture]] §"Control plane" and [[04-v1-scope]].
 - **Placeholder scan:** none — all code/test steps complete.
 - **Type consistency:** `KeyManager.encrypt/decrypt`, `create_app(engine, key_manager)`, `get_session`/`get_current_user` dependencies, `hash_token`, and the `User`/`ProviderCredential`/`RoutingPolicy` fields are consistent across tasks. Endpoint shapes (`/v1/providers`, `/v1/routing`, `/v1/sync`) are stable and consumed by Slice 4.
-- **Security notes (intentional, per [ADR-0008](../decisions/0008-key-custody.md)):** Slice 3 uses a single Fernet master key behind the `KeyManager` abstraction; **true per-record DEK envelope + cloud KMS, key rotation, audit logging, and rate limiting are later hardening**. Tokens are stored as SHA-256 hashes (not plaintext). Sync returns plaintext keys over what must be TLS in production.
-- **Open-core boundary:** `trawl_cloud` is the closed/cloud component ([ADR-0016](../decisions/0016-open-core.md)); it depends on the open `trawl` package, not vice versa.
+- **Security notes (intentional, per [[decisions/0008-key-custody|ADR-0008]]):** Slice 3 uses a single Fernet master key behind the `KeyManager` abstraction; **true per-record DEK envelope + cloud KMS, key rotation, audit logging, and rate limiting are later hardening**. Tokens are stored as SHA-256 hashes (not plaintext). Sync returns plaintext keys over what must be TLS in production.
+- **Open-core boundary:** `trawl_cloud` is the closed/cloud component ([[decisions/0016-open-core|ADR-0016]]); it depends on the open `trawl` package, not vice versa.
 
 ---
-[Plans index](README.md) · [Slice 2](0002-slice-2-providers-http.md) · [Architecture](../03-architecture.md) · [ADR-0008](../decisions/0008-key-custody.md)
+[[plans/README|Plans index]] · [[plans/0002-slice-2-providers-http|Slice 2]] · [[03-architecture|Architecture]] · [[decisions/0008-key-custody|ADR-0008]]

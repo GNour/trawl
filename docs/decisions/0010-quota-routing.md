@@ -1,9 +1,12 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/system-design, topic/backend]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0010 · Ordered, quota-aware routing (drain free tiers)"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/system-design
+  - topic/backend
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -29,4 +32,4 @@ feeds the router so over-quota providers are skipped/demoted for the window and 
 ## Consequences
 - "Walk my ordered list, skip anyone over quota, try the rest with fallback."
 - Counts are eventually consistent across devices (rare free-cap spillover, accepted).
-- This is an acquisition hook, **not** the business — see [ADR-0015](0015-monetization.md).
+- This is an acquisition hook, **not** the business — see [[decisions/0015-monetization|ADR-0015]].

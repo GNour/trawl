@@ -1,9 +1,12 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend, topic/ai]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "Slice 1 — Core Engine + CLI + MCP (local-only) Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/ai
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -18,7 +21,7 @@ updated: 2026-07-01
 
 **Tech Stack:** Python 3.11+, `httpx` (HTTP), `pydantic` v2 (models/config), `typer` (CLI), `mcp` (FastMCP server), `pytest` + `respx` (tests), `hatchling` (build). Local config via stdlib `tomllib`.
 
-**Scope note:** This is **Slice 1** of the trawl v1 (see [docs/04-v1-scope.md](../04-v1-scope.md), [docs/03-architecture.md](../03-architecture.md)). Out of scope here: the cloud control plane, sync/login, quota tracker, `QualityStrategy`/benchmark, dashboard, additional adapters. Designed so those bolt on without rework (registry for adapters, strategy interface for routing, `emit` hook for usage events).
+**Scope note:** This is **Slice 1** of the trawl v1 (see [[04-v1-scope|docs/04-v1-scope.md]], [[03-architecture|docs/03-architecture.md]]). Out of scope here: the cloud control plane, sync/login, quota tracker, `QualityStrategy`/benchmark, dashboard, additional adapters. Designed so those bolt on without rework (registry for adapters, strategy interface for routing, `emit` hook for usage events).
 
 ---
 
@@ -1665,7 +1668,7 @@ git commit -m "test: add end-to-end integration; docs: add quickstart README"
   (Tasks 4–6), `PriorityStrategy` ✓ (Task 7), executor w/ fallback ✓ (Task 8), local config ✓
   (Task 9), CLI ✓ (Task 11), `serve` HTTP+MCP → **MCP shipped this slice; HTTP REST is deferred
   to the next slice** (noted intentionally; MCP is the priority agent surface per
-  [ADR-0007](../decisions/0007-engine-form-factor.md)). Usage-event hook present (`emit`) as the
+  [[decisions/0007-engine-form-factor|ADR-0007]]). Usage-event hook present (`emit`) as the
   metering seam ✓. Quota tracker, `QualityStrategy`, cloud, sync, dashboard correctly **out of
   scope** for Slice 1.
 - **Placeholder scan:** none — every code/test step is complete.
@@ -1675,4 +1678,4 @@ git commit -m "test: add end-to-end integration; docs: add quickstart README"
   `ADAPTER_REGISTRY` names are consistent across all tasks.
 
 ---
-[Plans index](README.md) · [v1 Scope](../04-v1-scope.md) · [Architecture](../03-architecture.md)
+[[plans/README|Plans index]] · [[04-v1-scope|v1 Scope]] · [[03-architecture|Architecture]]

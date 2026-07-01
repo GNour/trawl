@@ -1,9 +1,13 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend, topic/ai, topic/open-source]
-ai: [ai/ready]
-source: "derived from docs/plans/0006-slice-6-eval-benchmark.md and MVP product spec"
+title: "MVP 1 Slice 3 - Local Workload Benchmark Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/ai
+  - topic/open-source
+  - ai/ready
+source: derived from docs/plans/0006-slice-6-eval-benchmark.md and MVP product spec
 created: 2026-07-01
 updated: 2026-07-01
 ---
@@ -23,7 +27,7 @@ report. It does not use an LLM judge, hosted benchmark pipeline, telemetry uploa
 **Tech Stack:** Python 3.11+, existing `Engine` and adapters, `pydantic` models, `typer` CLI,
 `pytest` with fake adapters.
 
-**Derived From:** [Slice 6 - Eval Harness + Public Benchmark + QualityStrategy](../0006-slice-6-eval-benchmark.md),
+**Derived From:** [[plans/0006-slice-6-eval-benchmark|Slice 6 - Eval Harness + Public Benchmark + QualityStrategy]],
 trimmed to local workload benchmarking only.
 
 ---
@@ -485,4 +489,4 @@ git commit -m "feat(mvp): add trawl bench command"
 - No LLM judge, cloud benchmark pipeline, public benchmark website, telemetry upload, or `QualityStrategy` is included.
 
 ---
-[MVP 1 index](README.md) - [Previous: Provider adapters](0002-two-provider-adapters.md) - [Next: Launch readiness](0004-open-source-launch-readiness.md)
+[[plans/mvp-1/README|MVP 1 index]] - [[plans/mvp-1/0002-two-provider-adapters|Previous: Provider adapters]] - [[plans/mvp-1/0004-open-source-launch-readiness|Next: Launch readiness]]

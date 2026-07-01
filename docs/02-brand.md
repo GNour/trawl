@@ -1,17 +1,20 @@
 ---
-status: status/evergreen
-type: type/doc
-topics: [topic/writing, topic/business]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "02 · Brand & identity"
+tags:
+  - type/doc
+  - status/evergreen
+  - topic/writing
+  - topic/business
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
 
 # 02 · Brand & identity
 
-_Outcome of the 2026-06-30 brand session. See [ADR-0018](decisions/0018-name.md) and
-[ADR-0019](decisions/0019-brand-direction.md)._
+_Outcome of the 2026-06-30 brand session. See [[decisions/0018-name|ADR-0018]] and
+[[decisions/0019-brand-direction|ADR-0019]]._
 
 ## Name
 
@@ -55,4 +58,4 @@ mark. (Chosen over a maritime/net direction and a pure dev-minimal direction.)
 Precise, developer-first, no hype. We sell *"smart and reliable infrastructure,"* not "magic."
 
 ---
-[← Strategy](01-strategy.md) · [Index](README.md) · [Next: Architecture →](03-architecture.md)
+[[01-strategy|← Strategy]] · [[docs/README|Index]] · [[03-architecture|Next: Architecture →]]

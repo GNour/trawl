@@ -1,9 +1,12 @@
 ---
-status: status/in-progress
-type: type/doc
-topics: [topic/business, topic/ai]
-ai: [ai/opinion]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "01 · Strategy"
+tags:
+  - type/doc
+  - status/in-progress
+  - topic/business
+  - topic/ai
+  - ai/opinion
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -11,7 +14,7 @@ updated: 2026-07-01
 # 01 · Strategy
 
 _The business spine. Outcome of the 2026-06-30 grill-me / CEO review. Where this refines the
-[architecture](03-architecture.md) or [scope](04-v1-scope.md), this page wins._
+[[03-architecture|architecture]] or [[04-v1-scope|scope]], this page wins._
 
 ## Moat — what gets harder to copy as we grow
 
@@ -21,7 +24,7 @@ compounding advantages — convenience is table stakes, not the moat.
 1. **Routing-intelligence moat (primary, compounding).** A learned model of *which provider
    gives the best result, at the lowest cost, for this kind of query*. It improves with usage
    and is invisible/un-copyable — a dataset, not a feature. **This is the bet-the-company moat
-   and the v1 hero.** See [ADR-0011](decisions/0011-moat.md).
+   and the v1 hero.** See [[decisions/0011-moat|ADR-0011]].
 2. **Second-brain lock-in moat (later phase).** Stored research → knowledge → reports. Once a
    user's accumulated knowledge lives in trawl, leaving means abandoning it. Demoted to a
    later phase — not a v1 headline.
@@ -31,7 +34,7 @@ Resale economics and distribution are **tactics / margin engines, not the identi
 ## How the routing intelligence learns (the quality signal)
 
 The moat is only real if we can measure *"was this result good?"* — and our caller is often a
-machine, so explicit feedback won't carry it. See [ADR-0013](decisions/0013-quality-signal.md).
+machine, so explicit feedback won't carry it. See [[decisions/0013-quality-signal|ADR-0013]].
 
 - **Backbone — trawl-run offline evaluation harness.** Golden query sets per category, run
   across all providers periodically, scored by an LLM judge **offline (never in the hot
@@ -45,7 +48,7 @@ machine, so explicit feedback won't carry it. See [ADR-0013](decisions/0013-qual
 
 ## Privacy ↔ intelligence reconciliation (signals, not content)
 
-See [ADR-0012](decisions/0012-telemetry.md).
+See [[decisions/0012-telemetry|ADR-0012]].
 
 - We **never upload raw queries or raw results** — only **derived signals** (query
   embedding/category, chosen provider, latency, cost, quality proxy). Keeps the *"your results
@@ -58,7 +61,7 @@ See [ADR-0012](decisions/0012-telemetry.md).
 
 ## ICP — who v1 is for
 
-See [ADR-0014](decisions/0014-icp.md).
+See [[decisions/0014-icp|ADR-0014]].
 
 - **Primary: builders / developers (infra-first).** Land via MCP server + SDK, bottoms-up,
   developer-led growth. Routing intelligence compounds fastest when machines hammer the API.
@@ -67,7 +70,7 @@ See [ADR-0014](decisions/0014-icp.md).
 
 ## Monetization — sell intelligence + reliability, not calls
 
-See [ADR-0015](decisions/0015-monetization.md).
+See [[decisions/0015-monetization|ADR-0015]].
 
 - The free-tier optimizer is **top-of-funnel acquisition**, not the business.
 - **We do not compete on being the cheapest** — there's always a free tier or a cheaper proxy.
@@ -79,7 +82,7 @@ See [ADR-0015](decisions/0015-monetization.md).
 
 ## Distribution — open-core
 
-See [ADR-0016](decisions/0016-open-core.md).
+See [[decisions/0016-open-core|ADR-0016]].
 
 - **Open (Apache/MIT):** engine, provider adapters, CLI, MCP server. Wins developer trust +
   distribution, and lets the **community contribute adapters 5→40** — a moat accelerator we
@@ -91,7 +94,7 @@ See [ADR-0016](decisions/0016-open-core.md).
 
 ## Pricing & enforcement (v1)
 
-See [v1 Scope → Pricing](04-v1-scope.md#pricing) and [ADR-0017](decisions/0017-pricing-enforcement.md).
+See [[04-v1-scope#Pricing|v1 Scope → Pricing]] and [[decisions/0017-pricing-enforcement|ADR-0017]].
 
 - **Free** and **Pro** tiers at launch. **MCP available on the free tier.**
 - trawl meters its **own calls**, independent of provider quotas. Free = capped trawl-calls
@@ -102,4 +105,4 @@ See [v1 Scope → Pricing](04-v1-scope.md#pricing) and [ADR-0017](decisions/0017
   local; no DRM in the open client; the paid value lives server-side.
 
 ---
-[← Overview](00-overview.md) · [Index](README.md) · [Next: Brand →](02-brand.md)
+[[00-overview|← Overview]] · [[docs/README|Index]] · [[02-brand|Next: Brand →]]

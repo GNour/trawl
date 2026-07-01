@@ -1,9 +1,12 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend, topic/business]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "Slice 7 — Signed Leases + Free/Pro Enforcement + Stripe Billing Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/business
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -12,7 +15,7 @@ updated: 2026-07-01
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Monetize **trawl's own calls** with **signed allowance leases** — bulk, not per-call — so enforcement is real without putting the cloud on the hot path ([ADR-0017](../decisions/0017-pricing-enforcement.md)). Add **Free/Pro plans** (the call cap depends on plan) and **Stripe billing** to move a user between them.
+**Goal:** Monetize **trawl's own calls** with **signed allowance leases** — bulk, not per-call — so enforcement is real without putting the cloud on the hot path ([[decisions/0017-pricing-enforcement|ADR-0017]]). Add **Free/Pro plans** (the call cap depends on plan) and **Stripe billing** to move a user between them.
 
 **Architecture:** On request, the control plane issues a **signed lease** — "N trawl-calls, valid 24h" — sized to the user's plan and remaining monthly allowance (computed from reported usage, Slice 5). The client's **`LeaseManager`** holds the lease locally, **decrements per call**, and **re-leases in bulk** when exhausted/expired — the cloud is consulted in bulk, never per call (hot path stays 100% local, works offline within the lease window). **Enforcement only activates when logged in**; the local-TOML path is unmetered (open-core: a cracked/free local client gets dumb local routing, nothing more). Stripe drives plan changes via a checkout session + a signed webhook that flips `user.plan`.
 
@@ -20,7 +23,7 @@ updated: 2026-07-01
 
 **Prerequisite:** Slices 3 (control plane), 4 (login/sync), 5 (usage ingestion — the lease sizer reads reported usage). Composes with 6.
 
-**Scope note:** Out of scope: managed-resale per-call billing (Phase 3); proration/invoicing UI; multi-seat. Exact cap/price numbers are [open questions](../07-open-questions.md) — this slice ships the mechanism with placeholder constants.
+**Scope note:** Out of scope: managed-resale per-call billing (Phase 3); proration/invoicing UI; multi-seat. Exact cap/price numbers are [[07-open-questions|open questions]] — this slice ships the mechanism with placeholder constants.
 
 ---
 
@@ -829,15 +832,15 @@ git commit -m "docs: document plans/upgrade flow; record Slice 8 dashboard as TO
 - The client `LeaseManager` decrements locally and **re-leases in bulk** on exhaustion/expiry — the cloud is never on the per-call path; offline works within a lease window.
 - The engine **gates calls only when logged in**; the local-TOML/OSS path is unmetered.
 - Stripe checkout + webhook move a user between **Free/Pro**, and the next lease reflects the new plan.
-- **No DRM in the open client** ([ADR-0017](../decisions/0017-pricing-enforcement.md)): a patched client can skip the gate, but the genuinely valuable capabilities (benchmark-backed routing, synced config, analytics) live server-side and aren't reachable that way.
+- **No DRM in the open client** ([[decisions/0017-pricing-enforcement|ADR-0017]]): a patched client can skip the gate, but the genuinely valuable capabilities (benchmark-backed routing, synced config, analytics) live server-side and aren't reachable that way.
 
 ## Self-review notes (author checklist run against the spec)
 
-- **Spec coverage:** signed allowance leases (bulk, not per-call) ✓ (Tasks 1, 3), Free/Pro tiers + trawl-call metering ✓ (Tasks 1, 4), Stripe billing ✓ (Task 2), enforcement that keeps the cloud off the hot path ✓ (Task 4). Matches [ADR-0017](../decisions/0017-pricing-enforcement.md) and §1A pricing.
-- **Placeholder scan:** none — all code/test steps complete. Cap/price numbers are intentional placeholders flagged to [open questions](../07-open-questions.md).
+- **Spec coverage:** signed allowance leases (bulk, not per-call) ✓ (Tasks 1, 3), Free/Pro tiers + trawl-call metering ✓ (Tasks 1, 4), Stripe billing ✓ (Task 2), enforcement that keeps the cloud off the hot path ✓ (Task 4). Matches [[decisions/0017-pricing-enforcement|ADR-0017]] and §1A pricing.
+- **Placeholder scan:** none — all code/test steps complete. Cap/price numbers are intentional placeholders flagged to [[07-open-questions|open questions]].
 - **Type consistency:** `compute_allowance(plan, used)`, `sign_lease`/`verify_lease`, the `/v1/lease` response shape (`allowance`/`expires_at`/`token`/`plan`), `CloudClient.lease()`, `LeaseManager.consume()`, and `Engine.lease` + the gate are consistent across tasks. The `User.plan` field added here is read by Task 1's lease sizer and written by Task 2's webhook.
 - **Backward-compat:** `create_app(engine, km, billing=None)` defaults billing to `FakeBilling`, so the Slice 3 conftest (`create_app(engine, km)`) is unaffected. `Engine.__init__` gains a defaulted `lease=None`, so Slice 1/4/6 construction calls are unaffected.
 - **Open-core line:** leases + billing + signing live in closed `trawl_cloud`; the open client only *holds* and *decrements* a lease it cannot mint (HMAC key is server-only). Gate is bypassable in a patched client by design — value lives server-side.
 
 ---
-[Plans index](README.md) · [Slice 5](0005-slice-5-quota-usage.md) · [ADR-0017](../decisions/0017-pricing-enforcement.md) · [v1 Scope](../04-v1-scope.md)
+[[plans/README|Plans index]] · [[plans/0005-slice-5-quota-usage|Slice 5]] · [[decisions/0017-pricing-enforcement|ADR-0017]] · [[04-v1-scope|v1 Scope]]

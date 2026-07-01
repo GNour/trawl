@@ -1,9 +1,13 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend, topic/docs, topic/open-source]
-ai: [ai/ready]
-source: "derived from MVP product spec and docs/plans slices 1, 2, 6"
+title: "MVP 1 Slice 4 - Open-Source Launch Readiness Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/documentation
+  - topic/open-source
+  - ai/ready
+source: derived from MVP product spec and docs/plans slices 1, 2, 6
 created: 2026-07-01
 updated: 2026-07-01
 ---
@@ -379,4 +383,4 @@ git commit -m "docs(mvp): finalize launch readiness"
 - No dashboard, control plane, billing, telemetry upload, signed leases, or hosted service is added.
 
 ---
-[MVP 1 index](README.md) - [Previous: Benchmark](0003-local-workload-benchmark.md)
+[[plans/mvp-1/README|MVP 1 index]] - [[plans/mvp-1/0003-local-workload-benchmark|Previous: Benchmark]]

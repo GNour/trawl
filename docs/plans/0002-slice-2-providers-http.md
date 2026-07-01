@@ -1,9 +1,12 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend, topic/ai]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "Slice 2 — More Providers + HTTP REST `serve` Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/ai
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -18,9 +21,9 @@ updated: 2026-07-01
 
 **Tech Stack:** Builds on Slice 1 (Python 3.11+, httpx, pydantic v2, typer, mcp, pytest, respx). Adds **FastAPI** + **uvicorn** for the HTTP surface; tests use `fastapi.testclient.TestClient`.
 
-**Prerequisite:** [Slice 1](0001-slice-1-core-cli-mcp.md) is implemented and its test suite is green. This plan assumes `src/trawl/...` and `tests/...` from Slice 1 exist.
+**Prerequisite:** [[plans/0001-slice-1-core-cli-mcp|Slice 1]] is implemented and its test suite is green. This plan assumes `src/trawl/...` and `tests/...` from Slice 1 exist.
 
-**Scope note:** See [docs/04-v1-scope.md](../04-v1-scope.md) and [ADR-0004](../decisions/0004-surface.md)/[ADR-0007](../decisions/0007-engine-form-factor.md). Out of scope: cloud control plane, sync/login, quota tracker, `QualityStrategy`/benchmark, dashboard, billing (later slices).
+**Scope note:** See [[04-v1-scope|docs/04-v1-scope.md]] and [[decisions/0004-surface|ADR-0004]]/[[decisions/0007-engine-form-factor|ADR-0007]]. Out of scope: cloud control plane, sync/login, quota tracker, `QualityStrategy`/benchmark, dashboard, billing (later slices).
 
 ---
 
@@ -995,4 +998,4 @@ git commit -m "test: HTTP end-to-end; docs: document 4 providers and http serve"
 - **External API note:** provider request/response shapes (Exa `contents`, Firecrawl `success`/`data`, Serper `organic`) reflect current public APIs; all tests mock them via `respx`, so a real-world field drift is caught by the adapter's normalization, not by unmocked calls. Verify against live docs when wiring real keys.
 
 ---
-[Plans index](README.md) · [Slice 1](0001-slice-1-core-cli-mcp.md) · [Architecture](../03-architecture.md)
+[[plans/README|Plans index]] · [[plans/0001-slice-1-core-cli-mcp|Slice 1]] · [[03-architecture|Architecture]]

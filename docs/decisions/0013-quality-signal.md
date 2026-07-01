@@ -1,9 +1,12 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/ai, topic/system-design]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0013 · Quality signal = offline eval harness + public benchmark"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/ai
+  - topic/system-design
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -31,4 +34,4 @@ with **implicit user signals** (re-query, scraped-a-result, agent-stopped). Expl
 ## Consequences
 - Ships credible smart routing on **day one** (trained on our evals).
 - The public benchmark doubles as a content/distribution flywheel and the proof behind the
-  routing claim. A **first-class v1 deliverable**. See [v1 Scope](../04-v1-scope.md).
+  routing claim. A **first-class v1 deliverable**. See [[04-v1-scope|v1 Scope]].

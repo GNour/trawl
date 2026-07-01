@@ -1,9 +1,11 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "Slice 4 — `trawl login` + Sync-Down Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -12,7 +14,7 @@ updated: 2026-07-01
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Close the client↔cloud loop. `trawl login --token ...` stores credentials and pulls the user's config + keys from the control-plane `/v1/sync`; the engine then builds from that **synced store** instead of a hand-written TOML. The one credential the user manages locally is the **trawl token** ([ADR-0009](../decisions/0009-onboarding.md)).
+**Goal:** Close the client↔cloud loop. `trawl login --token ...` stores credentials and pulls the user's config + keys from the control-plane `/v1/sync`; the engine then builds from that **synced store** instead of a hand-written TOML. The one credential the user manages locally is the **trawl token** ([[decisions/0009-onboarding|ADR-0009]]).
 
 **Architecture:** A `LocalStore` persists the trawl token + control-plane URL and the synced config under `~/.trawl/` (file-based, restrictive perms; OS-keychain is later hardening). A `CloudClient` calls `GET /v1/sync` (Slice 3) with the bearer token. `Engine.from_synced(...)` builds adapters from the **inline decrypted keys** the cloud returns (no env vars). The CLI gains `login` and `sync`; `_load_engine()` prefers the synced store and falls back to the Slice 1 TOML — so both paths keep working.
 
@@ -633,11 +635,11 @@ git commit -m "feat: prefer synced store in CLI engine load; docs: login/sync fl
 
 ## Self-review notes (author checklist run against the spec)
 
-- **Spec coverage:** `trawl login` + sync-down ✓ (Tasks 2, 4); local config/key store replacing TOML as the primary source ✓ (Tasks 1, 5); the user manages a single trawl token ✓ ([ADR-0009](../decisions/0009-onboarding.md)). Consumes the Slice 3 `/v1/sync` contract verbatim.
+- **Spec coverage:** `trawl login` + sync-down ✓ (Tasks 2, 4); local config/key store replacing TOML as the primary source ✓ (Tasks 1, 5); the user manages a single trawl token ✓ ([[decisions/0009-onboarding|ADR-0009]]). Consumes the Slice 3 `/v1/sync` contract verbatim.
 - **Placeholder scan:** none — all steps complete.
 - **Type consistency:** `LocalStore` (`save/load_credentials`, `save/load_synced`), `CloudClient.sync()`, `Engine.from_synced`/`from_local_store`, and the `{providers:[{provider,enabled,api_key}], routing:{order}}` shape are consistent across tasks and match Slice 3's response.
-- **Security note (intentional):** the synced store holds plaintext provider keys on disk under `~/.trawl/` with best-effort `0600` perms; OS-keychain storage is later hardening (the data plane still keeps results local — only keys are cached, mirroring [ADR-0008](../decisions/0008-key-custody.md)).
+- **Security note (intentional):** the synced store holds plaintext provider keys on disk under `~/.trawl/` with best-effort `0600` perms; OS-keychain storage is later hardening (the data plane still keeps results local — only keys are cached, mirroring [[decisions/0008-key-custody|ADR-0008]]).
 - **No regression:** the Slice 1 `from_config`/TOML path is untouched and remains the offline fallback; `_load_engine` only *prefers* the synced store when present.
 
 ---
-[Plans index](README.md) · [Slice 3](0003-slice-3-control-plane.md) · [ADR-0009](../decisions/0009-onboarding.md) · [Architecture](../03-architecture.md)
+[[plans/README|Plans index]] · [[plans/0003-slice-3-control-plane|Slice 3]] · [[decisions/0009-onboarding|ADR-0009]] · [[03-architecture|Architecture]]

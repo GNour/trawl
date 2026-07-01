@@ -1,9 +1,12 @@
 ---
-status: status/in-progress
-type: type/project
-topics: [topic/ai, topic/system-design]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "trawl — Documentation"
+tags:
+  - type/project
+  - status/in-progress
+  - topic/ai
+  - topic/system-design
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -18,25 +21,25 @@ for the full picture, or jump to a topic.
 
 ## Map of content
 
-| # | Page | What's inside |
-|---|------|---------------|
-| 00 | [Overview](00-overview.md) | What trawl is, the UVP, the one-paragraph pitch |
-| 01 | [Strategy](01-strategy.md) | Moat, ICP, telemetry, monetization, open-core, enforcement |
-| 02 | [Brand](02-brand.md) | Name, tagline, logo, palette, type, voice |
-| 03 | [Architecture](03-architecture.md) | Two-plane model, components, data flow, error handling |
-| 04 | [v1 Scope](04-v1-scope.md) | MVP scope cut + pricing |
-| 05 | [Roadmap](05-roadmap.md) | Phases v1 → 2 → 3 |
-| 06 | [Testing](06-testing.md) | Testing strategy |
-| 07 | [Open questions](07-open-questions.md) | TBDs and decisions still open |
+| #   | Page                  | What's inside  |                                                            |
+| --- | --------------------- | -------------- | ---------------------------------------------------------- |
+| 00  | [[00-overview]]       | Overview       | What trawl is, the UVP, the one-paragraph pitch            |
+| 01  | [[01-strategy]]       | Strategy       | Moat, ICP, telemetry, monetization, open-core, enforcement |
+| 02  | [[02-brand]]          | Brand          | Name, tagline, logo, palette, type, voice                  |
+| 03  | [[03-architecture]]   | Architecture   | Two-plane model, components, data flow, error handling     |
+| 04  | [[04-v1-scope]]       | v1 Scope       | MVP scope cut + pricing                                    |
+| 05  | [[05-roadmap]]        | Roadmap        | Phases v1 → 2 → 3                                          |
+| 06  | [[06-testing]]        | Testing        | Testing strategy                                           |
+| 07  | [[07-open-questions]] | Open questions | TBDs and decisions still open                              |
 
 ## Decisions
 
-The **[Architecture Decision Records](decisions/README.md)** capture the *why* behind every
+The **[[decisions/README|Architecture Decision Records]]** capture the *why* behind every
 significant choice — the reasoning, alternatives considered, and consequences.
 
 ## Plans
 
-Implementation plans live in [`plans/`](plans/) (generated as we break v1 into build slices).
+Implementation plans live in [[plans/README|`plans/`]] (generated as we break v1 into build slices).
 
 ---
 

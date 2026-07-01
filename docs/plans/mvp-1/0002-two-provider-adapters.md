@@ -1,9 +1,13 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend, topic/ai, topic/open-source]
-ai: [ai/ready]
-source: "derived from docs/plans/0002-slice-2-providers-http.md and MVP product spec"
+title: "MVP 1 Slice 2 - Two Provider Adapters Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/ai
+  - topic/open-source
+  - ai/ready
+source: derived from docs/plans/0002-slice-2-providers-http.md and MVP product spec
 created: 2026-07-01
 updated: 2026-07-01
 ---
@@ -22,7 +26,7 @@ using the expanded registry.
 **Tech Stack:** Builds on MVP 1 Slice 1. Uses `httpx` for provider HTTP calls, `respx` for mocked
 HTTP tests, and optional live tests gated behind `FIRECRAWL_API_KEY` and `EXA_API_KEY`.
 
-**Derived From:** [Slice 2 - More Providers + HTTP REST serve](../0002-slice-2-providers-http.md),
+**Derived From:** [[plans/0002-slice-2-providers-http|Slice 2 - More Providers + HTTP REST serve]],
 trimmed to only Firecrawl and Exa. HTTP REST `serve` and Serper are explicitly deferred.
 
 ---
@@ -475,4 +479,4 @@ git commit -m "test(mvp): add optional live provider tests"
 - No HTTP REST server, Serper adapter, cloud sync, or dashboard work is included.
 
 ---
-[MVP 1 index](README.md) - [Previous: Core](0001-core-engine-cli-mcp.md) - [Next: Benchmark](0003-local-workload-benchmark.md)
+[[plans/mvp-1/README|MVP 1 index]] - [[plans/mvp-1/0001-core-engine-cli-mcp|Previous: Core]] - [[plans/mvp-1/0003-local-workload-benchmark|Next: Benchmark]]

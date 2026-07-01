@@ -1,9 +1,12 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/ai, topic/backend]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "Slice 6 — Eval Harness + Public Benchmark + QualityStrategy (the hero) Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/ai
+  - topic/backend
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -12,9 +15,9 @@ updated: 2026-07-01
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build the **offline evaluation harness** that scores each provider's search quality per category with an LLM judge, publishes a **benchmark** (JSON + markdown), and ships **`QualityStrategy`** so the engine can route by benchmark-proven quality — the v1 hero, and the cold-start solution for routing intelligence ([ADR-0013](../decisions/0013-quality-signal.md)).
+**Goal:** Build the **offline evaluation harness** that scores each provider's search quality per category with an LLM judge, publishes a **benchmark** (JSON + markdown), and ships **`QualityStrategy`** so the engine can route by benchmark-proven quality — the v1 hero, and the cold-start solution for routing intelligence ([[decisions/0013-quality-signal|ADR-0013]]).
 
-**Architecture:** The harness runs golden query sets across providers, scores each provider's results with a pluggable **`Judge`** (default `AnthropicJudge`; `FakeJudge` for offline tests), and aggregates into a `Benchmark`. The harness + judge + benchmark builder are **closed/cloud** (`trawl_cloud/bench/`, per [ADR-0016](../decisions/0016-open-core.md)). **`QualityStrategy`** is **open** (`src/trawl/routing/`): it consumes the published `benchmark.json` behind the Slice 1 `RoutingStrategy` interface — **no LLM in the hot path**. The engine selects it via a `routing.strategy = "quality"` config switch.
+**Architecture:** The harness runs golden query sets across providers, scores each provider's results with a pluggable **`Judge`** (default `AnthropicJudge`; `FakeJudge` for offline tests), and aggregates into a `Benchmark`. The harness + judge + benchmark builder are **closed/cloud** (`trawl_cloud/bench/`, per [[decisions/0016-open-core|ADR-0016]]). **`QualityStrategy`** is **open** (`src/trawl/routing/`): it consumes the published `benchmark.json` behind the Slice 1 `RoutingStrategy` interface — **no LLM in the hot path**. The engine selects it via a `routing.strategy = "quality"` config switch.
 
 **Tech Stack:** Builds on Slices 1–3. Adds the **Anthropic SDK** (`anthropic`) for the judge. The judge uses `client.messages.parse(..., output_format=RelevanceScore)` (structured output). Tests use `FakeJudge` + fake adapters — fully offline, no network or API key.
 
@@ -991,11 +994,11 @@ git commit -m "feat(bench): add run/show CLI; full eval->benchmark->markdown pip
 
 ## Self-review notes (author checklist run against the spec)
 
-- **Spec coverage:** offline eval harness ✓ (Task 3), LLM judge ✓ (Task 1), golden sets per category ✓ (Task 2), public benchmark (JSON + markdown "The Web-Data Provider Benchmark") ✓ (Task 4, 7), `QualityStrategy` behind the strategy interface, no LLM in hot path ✓ (Task 5), engine wiring ✓ (Task 6). Matches [ADR-0013](../decisions/0013-quality-signal.md) and the §1A hero positioning.
+- **Spec coverage:** offline eval harness ✓ (Task 3), LLM judge ✓ (Task 1), golden sets per category ✓ (Task 2), public benchmark (JSON + markdown "The Web-Data Provider Benchmark") ✓ (Task 4, 7), `QualityStrategy` behind the strategy interface, no LLM in hot path ✓ (Task 5), engine wiring ✓ (Task 6). Matches [[decisions/0013-quality-signal|ADR-0013]] and the §1A hero positioning.
 - **Placeholder scan:** none — all code/test steps complete.
 - **Type consistency:** `RelevanceScore`/`EvalRecord`/`ProviderStat`/`Benchmark`, `Judge.score(query, results) -> RelevanceScore`, `run_eval`, `build_benchmark`/`render_markdown`, `QualityStrategy(rankings, category)` + `from_benchmark_file`, and the `RoutingConfig` additions (`strategy`/`benchmark_path`/`category`) are consistent across tasks. The benchmark JSON shape written by `build_benchmark` is exactly what `QualityStrategy.from_benchmark_file` reads.
 - **Anthropic SDK:** `client.messages.parse(model=..., max_tokens=..., messages=[...], output_format=RelevanceScore)` per current SDK guidance; model IDs are exact (`claude-opus-4-8` default, `claude-haiku-4-5` recommended for cost); `RelevanceScore.score` carries no numeric constraints (structured outputs don't support min/max). The live judge path is exercised offline via an injected fake client.
 - **Open/closed boundary:** the closed `trawl_cloud.bench` imports the open `trawl` package (adapters, models, routing interface); the open package never imports `trawl_cloud`. Verified by the import directions in every file above.
 
 ---
-[Plans index](README.md) · [Slice 3](0003-slice-3-control-plane.md) · [ADR-0013](../decisions/0013-quality-signal.md) · [Strategy](../01-strategy.md)
+[[plans/README|Plans index]] · [[plans/0003-slice-3-control-plane|Slice 3]] · [[decisions/0013-quality-signal|ADR-0013]] · [[01-strategy|Strategy]]

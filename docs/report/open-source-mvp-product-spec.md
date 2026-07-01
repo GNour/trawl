@@ -1,3 +1,18 @@
+---
+title: "Open-Source MVP Product Spec"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/ai
+  - topic/open-source
+  - ai/ready
+  - ai/opinion
+source: trawl MVP planning session
+created: 2026-07-01
+updated: 2026-07-01
+---
+
 # Open-Source MVP Product Spec
 
 Date: 2026-07-01
@@ -603,9 +618,9 @@ should reuse the local-first parts and deliberately defer the cloud/platform sli
 
 | Order | Existing Plan | Use For This MVP | Required Adjustment |
 |---:|---|---|---|
-| 1 | [Slice 1 - Core Engine + CLI + MCP](../plans/0001-slice-1-core-cli-mcp.md) | Base implementation: Python package, canonical models, adapter interface, local config, router, executor, CLI, MCP server, tests, README. | Keep it local-only. Treat this as the core MVP foundation. If Slice 1 uses Tavily as the first provider, that is acceptable, but align the final two-provider pair with early-user needs. |
-| 2 | [Slice 2 - More Providers + HTTP REST serve](../plans/0002-slice-2-providers-http.md) | Provider expansion, especially Firecrawl and either Exa or Tavily. | Implement only the second MVP provider. Defer Serper and the HTTP REST server unless early users specifically need them. |
-| 3 | [Slice 6 - Eval Harness + Public Benchmark + QualityStrategy](../plans/0006-slice-6-eval-benchmark.md) | Benchmark command and report concept. | Extract only the local deterministic workload benchmark. Defer LLM judging, closed/cloud benchmark pipeline, public benchmark publishing, and `QualityStrategy`. |
+| 1 | [[plans/0001-slice-1-core-cli-mcp|Slice 1 - Core Engine + CLI + MCP]] | Base implementation: Python package, canonical models, adapter interface, local config, router, executor, CLI, MCP server, tests, README. | Keep it local-only. Treat this as the core MVP foundation. If Slice 1 uses Tavily as the first provider, that is acceptable, but align the final two-provider pair with early-user needs. |
+| 2 | [[plans/0002-slice-2-providers-http|Slice 2 - More Providers + HTTP REST serve]] | Provider expansion, especially Firecrawl and either Exa or Tavily. | Implement only the second MVP provider. Defer Serper and the HTTP REST server unless early users specifically need them. |
+| 3 | [[plans/0006-slice-6-eval-benchmark|Slice 6 - Eval Harness + Public Benchmark + QualityStrategy]] | Benchmark command and report concept. | Extract only the local deterministic workload benchmark. Defer LLM judging, closed/cloud benchmark pipeline, public benchmark publishing, and `QualityStrategy`. |
 
 ### MVP-Specific Plan Needed
 
@@ -638,11 +653,11 @@ larger v1 plans.
 
 | Existing Plan | MVP Decision | Why |
 |---|---|---|
-| [Slice 3 - Control Plane I](../plans/0003-slice-3-control-plane.md) | Defer | The OSS MVP has no accounts, cloud key custody, sync API, or hosted service. |
-| [Slice 4 - `trawl login` + sync-down](../plans/0004-slice-4-login-sync.md) | Defer | The MVP uses local config and environment variables only. |
-| [Slice 5 - Quota tracker + usage reporting](../plans/0005-slice-5-quota-usage.md) | Mostly defer | Usage reporting is cloud/platform work. A local quota tracker can be revisited only if early users explicitly need free-tier management. |
-| [Slice 7 - Signed leases + billing](../plans/0007-slice-7-leases-billing.md) | Defer | Paid enforcement is premature until developers prove repeated usage and willingness to pay. |
-| [Slice 8 - Next.js dashboard](../plans/0008-slice-8-dashboard.md) | Defer | The MVP should be CLI/MCP-first. A dashboard would slow validation and change the product surface. |
+| [[plans/0003-slice-3-control-plane|Slice 3 - Control Plane I]] | Defer | The OSS MVP has no accounts, cloud key custody, sync API, or hosted service. |
+| [[plans/0004-slice-4-login-sync|Slice 4 - `trawl login` + sync-down]] | Defer | The MVP uses local config and environment variables only. |
+| [[plans/0005-slice-5-quota-usage|Slice 5 - Quota tracker + usage reporting]] | Mostly defer | Usage reporting is cloud/platform work. A local quota tracker can be revisited only if early users explicitly need free-tier management. |
+| [[plans/0007-slice-7-leases-billing|Slice 7 - Signed leases + billing]] | Defer | Paid enforcement is premature until developers prove repeated usage and willingness to pay. |
+| [[plans/0008-slice-8-dashboard|Slice 8 - Next.js dashboard]] | Defer | The MVP should be CLI/MCP-first. A dashboard would slow validation and change the product surface. |
 
 ### Implementation Rule
 

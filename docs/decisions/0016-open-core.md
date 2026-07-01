@@ -1,9 +1,11 @@
 ---
-status: status/evergreen
-type: type/decision
-topics: [topic/business]
-ai: [ai/opinion]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "ADR-0016 · Open-core distribution (open plumbing, closed brain)"
+tags:
+  - type/decision
+  - status/evergreen
+  - topic/business
+  - ai/opinion
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -31,4 +33,4 @@ public** — open = plumbing, closed = brain — and we never yank open features
 - Distribution + trust + **community-contributed adapters (5→40)** — a moat accelerator we
   don't pay for.
 - A fork of the open part gets only a dumb local router; the brain is server-side. Reinforces
-  [ADR-0017](0017-pricing-enforcement.md) (no DRM needed in the client).
+  [[decisions/0017-pricing-enforcement|ADR-0017]] (no DRM needed in the client).

@@ -1,9 +1,12 @@
 ---
-status: status/todo
-type: type/project
-topics: [topic/backend, topic/system-design]
-ai: [ai/ready]
-source: "internal — trawl design sessions (2026-06-30)"
+title: "Slice 5 — Quota Tracker + QuotaAwareStrategy + Usage Reporting Implementation Plan"
+tags:
+  - type/project
+  - status/todo
+  - topic/backend
+  - topic/system-design
+  - ai/ready
+source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
 updated: 2026-07-01
 ---
@@ -12,15 +15,15 @@ updated: 2026-07-01
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship the free-tier-draining hero feature — **ordered, quota-aware routing** ([ADR-0010](../decisions/0010-quota-routing.md)) — plus the **usage-reporting** spine to the control plane. A local **`QuotaTracker`** counts calls per provider per window; **`QuotaAwareStrategy`** demotes over-quota providers; a **`UsageReporter`** ships usage events to the cloud (the resale seam, built day-one).
+**Goal:** Ship the free-tier-draining hero feature — **ordered, quota-aware routing** ([[decisions/0010-quota-routing|ADR-0010]]) — plus the **usage-reporting** spine to the control plane. A local **`QuotaTracker`** counts calls per provider per window; **`QuotaAwareStrategy`** demotes over-quota providers; a **`UsageReporter`** ships usage events to the cloud (the resale seam, built day-one).
 
-**Architecture:** `QuotaTracker` persists a per-provider counter to `~/.trawl/quota.json`, with window reset (day/month). `QuotaAwareStrategy` **wraps** the base strategy (Priority or Quality) behind the Slice 1 `RoutingStrategy` interface — it reorders the base plan, demoting providers at/over their cap to the end (best-effort: still tried last, never hard-dropped). The engine increments the tracker from the executor's existing `UsageEvent` emit (no hot-path latency — local file). The `UsageReporter` buffers `UsageEvent`s and flushes to the control plane's new `/v1/usage` endpoint; offline-tolerant (keeps the buffer on failure). Quota counts are **eventually consistent** across devices (local counter is authoritative; cloud aggregate is for dashboards) — accepted per [ADR-0005](../decisions/0005-data-path.md).
+**Architecture:** `QuotaTracker` persists a per-provider counter to `~/.trawl/quota.json`, with window reset (day/month). `QuotaAwareStrategy` **wraps** the base strategy (Priority or Quality) behind the Slice 1 `RoutingStrategy` interface — it reorders the base plan, demoting providers at/over their cap to the end (best-effort: still tried last, never hard-dropped). The engine increments the tracker from the executor's existing `UsageEvent` emit (no hot-path latency — local file). The `UsageReporter` buffers `UsageEvent`s and flushes to the control plane's new `/v1/usage` endpoint; offline-tolerant (keeps the buffer on failure). Quota counts are **eventually consistent** across devices (local counter is authoritative; cloud aggregate is for dashboards) — accepted per [[decisions/0005-data-path|ADR-0005]].
 
 **Tech Stack:** Builds on Slices 1, 3, 4. No new dependencies — stdlib `json`/`datetime` (tracker), `httpx` (reporting via the Slice 4 `CloudClient`), SQLModel (cloud ingest), `respx`/`TestClient` (tests).
 
 **Prerequisite:** Slices 1, 3, 4 implemented. Slice 6 is independent; if Slice 6 landed first, this slice wraps its `QualityStrategy` (Task 3 handles both cases).
 
-**Scope note:** Out of scope: per-provider real-balance polling (we count locally against a user-declared cap, per [ADR-0010](../decisions/0010-quota-routing.md)); cross-device aggregate *enforcement* (cloud summary is read-only/dashboards this slice); billing/leases (Slice 7).
+**Scope note:** Out of scope: per-provider real-balance polling (we count locally against a user-declared cap, per [[decisions/0010-quota-routing|ADR-0010]]); cross-device aggregate *enforcement* (cloud summary is read-only/dashboards this slice); billing/leases (Slice 7).
 
 ---
 
@@ -414,7 +417,7 @@ Then replace the `Executor(...)` construction with quota-wrapping + emit-recordi
         return cls(adapters, executor, config)
 ```
 
-> Note: the executor emits one `UsageEvent` per provider attempt, so each provider call increments its window counter — which is exactly the "trawl-issued calls" cap from [ADR-0010](../decisions/0010-quota-routing.md). The tracker write is a small local-file append, off the network path.
+> Note: the executor emits one `UsageEvent` per provider attempt, so each provider call increments its window counter — which is exactly the "trawl-issued calls" cap from [[decisions/0010-quota-routing|ADR-0010]]. The tracker write is a small local-file append, off the network path.
 
 - [ ] **Step 5: Run test to verify it passes**
 
@@ -765,15 +768,15 @@ git commit -m "feat: add UsageReporter + CloudClient.report_usage; docs for quot
 - Per-provider `quota_limit`/`quota_window` make the engine **drain free tiers in order, then fall over** — proven by the engine test (exa serves until its cap, then tavily takes over).
 - `QuotaAwareStrategy` wraps **whatever** base strategy the config selects (Priority or Quality) without modifying it — the strategy interface composes.
 - Usage events flow to the control plane via `UsageReporter` → `POST /v1/usage`, offline-tolerant; `GET /v1/usage/summary` aggregates per provider/capability for the dashboard.
-- The quota counter is local (zero hot-path network), and the cloud aggregate is read-only this slice — eventual consistency across devices is the accepted trade-off ([ADR-0005](../decisions/0005-data-path.md)).
+- The quota counter is local (zero hot-path network), and the cloud aggregate is read-only this slice — eventual consistency across devices is the accepted trade-off ([[decisions/0005-data-path|ADR-0005]]).
 
 ## Self-review notes (author checklist run against the spec)
 
-- **Spec coverage:** quota tracker (local counter + windowed reset) ✓ (Task 1), `QuotaAwareStrategy` ordered + quota-aware ✓ (Task 2), config caps + engine wiring + record-on-emit ✓ (Task 3), usage-event reporting to control plane ✓ (Tasks 4–5). Matches [ADR-0010](../decisions/0010-quota-routing.md) and the §1A pricing/metering spine.
+- **Spec coverage:** quota tracker (local counter + windowed reset) ✓ (Task 1), `QuotaAwareStrategy` ordered + quota-aware ✓ (Task 2), config caps + engine wiring + record-on-emit ✓ (Task 3), usage-event reporting to control plane ✓ (Tasks 4–5). Matches [[decisions/0010-quota-routing|ADR-0010]] and the §1A pricing/metering spine.
 - **Placeholder scan:** none — all code/test steps complete.
 - **Type consistency:** `QuotaTracker.record/count/is_over(provider, window)`, `QuotaAwareStrategy(inner, tracker, caps: provider->(limit, window))`, the `ProviderConfig` quota fields, `CloudClient.report_usage(events)`, and `UsageReporter.record(UsageEvent)`/`flush()` are consistent across tasks. The reporter reads the Slice 1 `UsageEvent` fields (`provider`/`capability`/`success`/`latency_ms`/`error`) verbatim, and the cloud `UsageEventIn` matches the JSON the reporter posts.
 - **Composition with Slice 6:** Task 3 wraps the `strategy` variable regardless of whether it's `PriorityStrategy` or `QualityStrategy`, and includes an explicit instruction to extract the variable if Slice 6 hasn't landed — so the two slices compose in either execution order.
 - **Hot-path discipline:** quota recording is a local file append in the `emit` callback (already async-of-the-result in spirit — emit fires after the result is obtained); usage reporting buffers and never raises. The control plane is not consulted to make a routing decision.
 
 ---
-[Plans index](README.md) · [Slice 4](0004-slice-4-login-sync.md) · [ADR-0010](../decisions/0010-quota-routing.md) · [Architecture](../03-architecture.md)
+[[plans/README|Plans index]] · [[plans/0004-slice-4-login-sync|Slice 4]] · [[decisions/0010-quota-routing|ADR-0010]] · [[03-architecture|Architecture]]
