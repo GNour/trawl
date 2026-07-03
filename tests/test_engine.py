@@ -8,8 +8,9 @@ class FakeAdapter:
     name = "fake"
     capabilities = {SEARCH}
 
-    def __init__(self, api_key):
+    def __init__(self, api_key=None, base_url=None):
         self.api_key = api_key
+        self.base_url = base_url
 
     def search(self, query, max_results=5):
         return SearchResponse(

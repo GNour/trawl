@@ -15,7 +15,9 @@ def default_config_path() -> Path:
 
 class ProviderConfig(BaseModel):
     enabled: bool = True
-    api_key_env: str
+    api_key_env: str | None = None
+    base_url: str | None = None
+    mode: str = "crawl"
 
 
 class RoutingConfig(BaseModel):
@@ -37,7 +39,9 @@ def load_config(path: Path | str | None = None) -> TrawlConfig:
     return TrawlConfig.model_validate(data)
 
 
-def resolve_api_key(provider_name: str, provider: ProviderConfig) -> str:
+def resolve_api_key(provider_name: str, provider: ProviderConfig) -> str | None:
+    if provider.api_key_env is None:
+        return None
     value = os.environ.get(provider.api_key_env)
     if not value:
         raise ConfigError(f"{provider_name} requires environment variable {provider.api_key_env}")

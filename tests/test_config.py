@@ -39,3 +39,13 @@ def test_resolve_api_key_missing_env_raises_without_secret():
         resolve_api_key("exa", provider)
 
     assert "MISSING_KEY" in str(err.value)
+
+
+def test_provider_config_allows_missing_api_key_env():
+    provider = ProviderConfig(enabled=True, base_url="http://localhost:11235")
+    assert provider.api_key_env is None
+
+
+def test_resolve_api_key_returns_none_when_not_configured():
+    provider = ProviderConfig(enabled=True)
+    assert resolve_api_key("crawl4ai", provider) is None

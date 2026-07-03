@@ -27,7 +27,9 @@ class Engine:
             if not provider.enabled or name not in registry:
                 continue
             try:
-                adapters[name] = registry[name](resolve_api_key(name, provider))
+                adapters[name] = registry[name](
+                    api_key=resolve_api_key(name, provider), base_url=provider.base_url
+                )
             except ConfigError as exc:
                 skipped[name] = str(exc)
         return cls(config, adapters, skipped)
