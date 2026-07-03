@@ -4,7 +4,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-Capability = Literal["search", "scrape"]
+Capability = Literal["search", "scrape", "crawl"]
 
 
 class RunMetadata(BaseModel):
@@ -38,3 +38,10 @@ class Document(BaseModel):
     content_format: Literal["markdown", "text", "html"] = "markdown"
     metadata: RunMetadata
     raw: dict[str, Any] = Field(default_factory=dict)
+
+
+class CrawlResult(BaseModel):
+    provider: str
+    seed_url: str
+    documents: list[Document]
+    metadata: RunMetadata

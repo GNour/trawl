@@ -1,4 +1,4 @@
-from trawl.models import Document, RunMetadata, SearchResponse, SearchResult
+from trawl.models import CrawlResult, Document, RunMetadata, SearchResponse, SearchResult
 
 
 def test_search_response_defaults():
@@ -24,3 +24,21 @@ def test_document_defaults():
 
     assert doc.raw == {}
     assert doc.metadata.provider == "firecrawl"
+
+
+def test_crawl_result_holds_many_documents():
+    metadata = RunMetadata(provider="crawl4ai", capability="crawl", latency_ms=10)
+    doc = Document(
+        provider="crawl4ai",
+        url="https://example.com/page-1",
+        content="# Page 1",
+        metadata=RunMetadata(provider="crawl4ai", capability="crawl", latency_ms=5),
+    )
+    result = CrawlResult(
+        provider="crawl4ai",
+        seed_url="https://example.com",
+        documents=[doc],
+        metadata=metadata,
+    )
+    assert result.documents[0].url == "https://example.com/page-1"
+    assert result.metadata.capability == "crawl"
