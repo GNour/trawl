@@ -77,6 +77,8 @@ def run_benchmark(workload: Workload, adapters: dict[str, object]) -> BenchmarkR
                             must_include_hit=_must_include_hit(text, item.must_include),
                         )
                     )
+                elif item.capability == "crawl":
+                    raise ProviderError(provider, "crawl", "crawl benchmarking not yet supported")
                 else:
                     document = adapter.scrape(item.input)
                     runs.append(

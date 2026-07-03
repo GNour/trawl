@@ -85,6 +85,24 @@ def test_run_benchmark_records_success_and_failures():
     assert result.runs[1].success is False
 
 
+class _CrawlCapableAdapter:
+    capabilities = {"crawl"}
+
+    def crawl(self, url: str, max_pages: int = 10):
+        raise AssertionError("bench must not call crawl() yet — capability is unsupported")
+
+    def scrape(self, url: str):
+        raise AssertionError("bench must not fall through to scrape() for a crawl item")
+
+
+def test_crawl_workload_item_fails_explicitly_not_silently():
+    workload = Workload(items=[WorkloadItem(id="c1", capability="crawl", input="https://example.com")])
+    result = run_benchmark(workload, {"stub": _CrawlCapableAdapter()})
+    run = result.runs[0]
+    assert run.success is False
+    assert "not yet supported" in (run.error or "")
+
+
 def test_recommend_routes_prefers_more_successes_then_lower_latency():
     result = BenchmarkResult(
         runs=[
