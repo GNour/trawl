@@ -21,6 +21,7 @@ class ProviderConfig(BaseModel):
 class RoutingConfig(BaseModel):
     search: list[str] = Field(default_factory=list)
     scrape: list[str] = Field(default_factory=list)
+    crawl: list[str] = Field(default_factory=list)
 
 
 class TrawlConfig(BaseModel):
