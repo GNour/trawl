@@ -151,6 +151,8 @@ git commit -m "feat(mvp-1.1): support optional api key and configurable base_url
 
 `tests/providers/test_crawl4ai.py`:
 ```python
+import json
+
 import httpx
 import pytest
 import respx
@@ -164,13 +166,41 @@ def test_crawl4ai_scrape_crawl_mode_normalizes_document():
     respx.post("http://localhost:11235/crawl").mock(
         return_value=httpx.Response(
             200,
-            json={"success": True, "results": [{"markdown": "# Post", "url": "https://example.com/post"}]},
+            json={
+                "success": True,
+                "results": [
+                    {
+                        "markdown": {"raw_markdown": "# Post", "fit_markdown": None},
+                        "url": "https://example.com/post",
+                    }
+                ],
+            },
         )
     )
     document = Crawl4AIAdapter().scrape("https://example.com/post")
     assert document.provider == "crawl4ai"
     assert document.content == "# Post"
     assert document.content_format == "markdown"
+
+
+@respx.mock
+def test_crawl4ai_scrape_crawl_mode_prefers_fit_markdown_when_present():
+    respx.post("http://localhost:11235/crawl").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "success": True,
+                "results": [
+                    {
+                        "markdown": {"raw_markdown": "# Full page", "fit_markdown": "# Fit"},
+                        "url": "https://example.com/post",
+                    }
+                ],
+            },
+        )
+    )
+    document = Crawl4AIAdapter().scrape("https://example.com/post")
+    assert document.content == "# Fit"
 
 
 @respx.mock
@@ -185,7 +215,9 @@ def test_crawl4ai_scrape_md_mode_normalizes_document():
 @respx.mock
 def test_crawl4ai_sends_bearer_token_when_api_key_set():
     route = respx.post("http://localhost:11235/crawl").mock(
-        return_value=httpx.Response(200, json={"success": True, "results": [{"markdown": "x"}]})
+        return_value=httpx.Response(
+            200, json={"success": True, "results": [{"markdown": {"raw_markdown": "x"}}]}
+        )
     )
     Crawl4AIAdapter(api_key="token123").scrape("https://example.com")
     assert route.calls.last.request.headers["Authorization"] == "Bearer token123"
@@ -194,7 +226,9 @@ def test_crawl4ai_sends_bearer_token_when_api_key_set():
 @respx.mock
 def test_crawl4ai_sends_no_auth_header_when_no_key():
     route = respx.post("http://localhost:11235/crawl").mock(
-        return_value=httpx.Response(200, json={"success": True, "results": [{"markdown": "x"}]})
+        return_value=httpx.Response(
+            200, json={"success": True, "results": [{"markdown": {"raw_markdown": "x"}}]}
+        )
     )
     Crawl4AIAdapter().scrape("https://example.com")
     assert "Authorization" not in route.calls.last.request.headers
@@ -274,18 +308,24 @@ class Crawl4AIAdapter(BaseAdapter):
             raise ProviderError("crawl4ai", "scrape", response.text, response.status_code)
         return response.json()
 
+    def _extract_markdown(self, item: dict) -> str:
+        markdown = item.get("markdown")
+        if isinstance(markdown, dict):
+            return markdown.get("fit_markdown") or markdown.get("raw_markdown") or ""
+        return markdown or ""
+
     def scrape(self, url: str) -> Document:
         started = time.perf_counter()
         if self.mode == "md":
             data = self._post("/md", {"url": url, "f": "fit"})
-            content = data.get("markdown") or data.get("content") or ""
+            content = data.get("markdown") or ""
             raw = data
         else:
             data = self._post("/crawl", {"urls": [url]})
             if not data.get("success"):
                 raise ProviderError("crawl4ai", "scrape", "crawl4ai reported success=false")
             result = (data.get("results") or [{}])[0]
-            content = result.get("markdown") or result.get("content") or ""
+            content = self._extract_markdown(result)
             raw = result
         latency_ms = int((time.perf_counter() - started) * 1000)
         return Document(
@@ -298,14 +338,26 @@ class Crawl4AIAdapter(BaseAdapter):
         )
 ```
 
-> [!warning] `/md` response shape unverified
-> The exact JSON key(s) `/md` returns weren't confirmed against a live server or Crawl4AI's API
-> reference during design ([[superpowers/specs/2026-07-02-crawl4ai-adapter-design|design spec,
-> open questions]]). The `.get("markdown") or .get("content") or ""` fallback follows the same
-> defensive pattern `FirecrawlAdapter.scrape` already uses for exactly this reason. **Before
-> marking this task done, verify against a running Crawl4AI server (or
-> `docs.crawl4ai.com/api/...`) and adjust the key(s) if needed** — do not assume the snippet above
-> is exact.
+> [!info] `/md` and `/crawl` response shapes — verified against Crawl4AI source
+> Confirmed 2026-07-03 by reading `deploy/docker/schemas.py`, `deploy/docker/server.py`, and
+> `deploy/docker/api.py` directly on the `unclecode/crawl4ai` `main` branch (not a live server —
+> the source is authoritative for the wire format the server actually emits):
+>
+> - **`/md`** (`MarkdownRequest` → `handle_markdown_request`) returns
+>   `{"url", "filter", "query", "cache", "markdown": <str>, "success": true}`. `markdown` is a
+>   **plain string** (either `raw_markdown` or `fit_markdown` depending on the `f` filter param) —
+>   the original `.get("markdown") or ""` handling was already correct here, simplified above
+>   since the `"content"` fallback key never appears.
+> - **`/crawl`** (`handle_crawl_request`) returns `{"success": bool, "results": [...], ...}`, and
+>   **each item's `"markdown"` field is a *nested object*, not a string** — it's Crawl4AI's
+>   internal `MarkdownGenerationResult.model_dump()`:
+>   `{"raw_markdown": str, "markdown_with_citations": str, "references_markdown": str,
+>   "fit_markdown": str | None, "fit_html": str | None}`. `fit_markdown` is only populated when a
+>   content-filter strategy is configured (trawl doesn't configure one), so it's typically `None`
+>   by default — hence `_extract_markdown` prefers `fit_markdown` when present and falls back to
+>   `raw_markdown`. **The plan's original snippet (`result.get("markdown") or result.get("content")
+>   or ""`) was wrong** — since the dict itself is truthy, it would have stored the raw dict object
+>   as `Document.content` instead of extracting text. Fixed above and in the test mocks.
 
 - [ ] **Step 4: Register in `ADAPTER_REGISTRY`**
 
@@ -344,15 +396,36 @@ same `POST /crawl` endpoint, by adding a deep-crawl strategy to the request's cr
 (BFS by default) rather than calling a different route. One synchronous call returns every page
 the strategy found in `results`.
 
-> [!warning] Exact deep-crawl request schema unverified
-> This plan's Task 1 research pass (design spec + ADR) confirmed `/crawl` accepts deep-crawl
-> configuration and that Crawl4AI's docs describe a BFS strategy with a page-count limit, but did
-> **not** pin down the exact JSON field names/nesting for the Docker server's request body (as
-> opposed to the in-process Python `BFSDeepCrawlStrategy` class, which is confirmed). **Before
-> writing the implementation, check `docs.crawl4ai.com/core/deep-crawling/` and
-> `docs.crawl4ai.com/core/self-hosting/` (or the running server's `/playground`) for the current
-> request shape**, then adjust the payload below to match. The shape sketched here is the
-> best-available approximation, not a verified contract — do not ship it unverified.
+> [!info] Deep-crawl request schema — verified against Crawl4AI source
+> Confirmed 2026-07-03 by reading `deploy/docker/server.py` (`crawler_config` is parsed via
+> `CrawlerRunConfig.load(dict, provenance=Provenance.UNTRUSTED)`), `crawl4ai/async_configs.py`
+> (`CrawlerRunConfig.load` deserializes nested `{"type": ..., "params": {...}}` structures via
+> `from_serializable_dict`, and `deep_crawl_strategy: Optional[DeepCrawlStrategy]` requires that
+> wrapper to know which strategy class to instantiate), and
+> `crawl4ai/deep_crawling/bfs_strategy.py` (`BFSDeepCrawlStrategy.__init__`, whose only two
+> scope-limiting params are `max_depth: int` — **required, no default** — and
+> `max_pages: int = infinity`).
+>
+> The top-level `crawler_config` dict itself does **not** need a `{"type": "CrawlerRunConfig",
+> "params": {...}}` wrapper — `from_kwargs` handles a flat dict of `CrawlerRunConfig` field names.
+> Only the **nested** `deep_crawl_strategy` value needs the wrapper, since it's a polymorphic
+> field. Corrected request shape (also fixes the missing required `max_depth`):
+> ```json
+> {
+>   "urls": ["https://example.com"],
+>   "crawler_config": {
+>     "deep_crawl_strategy": {
+>       "type": "BFSDeepCrawlStrategy",
+>       "params": {"max_depth": 10, "max_pages": 10}
+>     }
+>   }
+> }
+> ```
+> `max_depth` is set equal to `max_pages` below (trawl's `crawl()` only exposes `max_pages`, not a
+> separate depth knob) — this keeps depth from being the binding constraint for typical sites
+> while still bounding worst-case breadth-first fan-out to the same order as the page budget.
+> Response shape: same as `/crawl` in Task 2 — each `results[]` item's `"markdown"` is the nested
+> `MarkdownGenerationResult` dict, not a string; reuse `_extract_markdown` from Task 2.
 
 - [ ] **Step 1: Write crawl tests against the approximate (to-be-verified) request/response shape**
 
@@ -366,8 +439,8 @@ def test_crawl4ai_crawl_returns_multiple_documents():
             json={
                 "success": True,
                 "results": [
-                    {"markdown": "# Home", "url": "https://example.com"},
-                    {"markdown": "# About", "url": "https://example.com/about"},
+                    {"markdown": {"raw_markdown": "# Home"}, "url": "https://example.com"},
+                    {"markdown": {"raw_markdown": "# About"}, "url": "https://example.com/about"},
                 ],
             },
         )
@@ -376,17 +449,21 @@ def test_crawl4ai_crawl_returns_multiple_documents():
     assert result.seed_url == "https://example.com"
     assert len(result.documents) == 2
     assert result.documents[1].url == "https://example.com/about"
+    assert result.documents[1].content == "# About"
 
 
 @respx.mock
-def test_crawl4ai_crawl_respects_max_pages_in_request():
+def test_crawl4ai_crawl_sends_bfs_deep_crawl_strategy_with_max_pages():
     route = respx.post("http://localhost:11235/crawl").mock(
         return_value=httpx.Response(200, json={"success": True, "results": []})
     )
     Crawl4AIAdapter().crawl("https://example.com", max_pages=3)
     sent = route.calls.last.request
-    # exact field path to assert on is pinned down once the real schema is confirmed (see warning above)
-    assert b"3" in sent.content
+    payload = json.loads(sent.content)
+    strategy = payload["crawler_config"]["deep_crawl_strategy"]
+    assert strategy["type"] == "BFSDeepCrawlStrategy"
+    assert strategy["params"]["max_pages"] == 3
+    assert strategy["params"]["max_depth"] == 3
 
 
 @respx.mock
@@ -413,9 +490,13 @@ Expected: FAIL — `crawl()` doesn't exist yet.
             {
                 "urls": [url],
                 "crawler_config": {
-                    "deep_crawl_strategy": {"type": "BFSDeepCrawlStrategy", "max_pages": max_pages}
+                    "deep_crawl_strategy": {
+                        "type": "BFSDeepCrawlStrategy",
+                        "params": {"max_depth": max_pages, "max_pages": max_pages},
+                    }
                 },
             },
+            capability="crawl",
         )
         if not data.get("success"):
             raise ProviderError("crawl4ai", "crawl", "crawl4ai reported success=false")
@@ -424,7 +505,7 @@ Expected: FAIL — `crawl()` doesn't exist yet.
             Document(
                 provider="crawl4ai",
                 url=item.get("url") or url,
-                content=item.get("markdown") or item.get("content") or "",
+                content=self._extract_markdown(item),
                 content_format="markdown",
                 metadata=RunMetadata(provider="crawl4ai", capability="crawl", latency_ms=latency_ms),
                 raw=item,
@@ -593,9 +674,9 @@ git commit -m "test(mvp-1.1): add optional live crawl4ai test"
 - `ProviderConfig.api_key_env` is optional; `resolve_api_key` returns `None` cleanly when unset.
 - `Crawl4AIAdapter` works with no key against `http://localhost:11235`, and with a Bearer token
   against an arbitrary `base_url`.
-- `/md` response parsing and the deep-crawl request payload have been verified against real
-  Crawl4AI documentation or a running server, not shipped on the approximated shape this plan
-  sketches (see the two `[!warning]` callouts above).
+- `/md` response parsing and the deep-crawl request payload are verified against Crawl4AI's own
+  source (`deploy/docker/*`, `crawl4ai/async_configs.py`, `crawl4ai/deep_crawling/bfs_strategy.py`
+  on `main`, confirmed 2026-07-03) — see the two `[!info]` callouts above.
 - `examples/trawl.toml` ships the block disabled by default; `trawl init` + `trawl providers`
   work cleanly with no crawl4ai server running.
 - README and CONTRIBUTING document the local/VPS deployment modes and the self-hosted adapter
