@@ -32,3 +32,16 @@ class Executor:
             except ProviderError:
                 continue
         raise AllProvidersFailed("scrape", attempts)
+
+    def crawl(self, plan: list[str], url: str, max_pages: int = 10):
+        attempts: list[str] = []
+        for provider_name in plan:
+            attempts.append(provider_name)
+            try:
+                result = self.adapters[provider_name].crawl(url, max_pages=max_pages)
+                result.metadata.attempts = attempts
+                result.metadata.fallbacks_attempted = attempts[:-1]
+                return result
+            except ProviderError:
+                continue
+        raise AllProvidersFailed("crawl", attempts)

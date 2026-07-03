@@ -48,3 +48,10 @@ class Engine:
             "scrape", list(self.adapters), self.provider_capabilities(), forced=provider
         )
         return Executor(self.adapters).scrape(plan, url)
+
+    def crawl(self, url: str, max_pages: int = 10, provider: str | None = None):
+        router = PriorityRouter(self.config.routing.crawl)
+        plan = router.plan(
+            "crawl", list(self.adapters), self.provider_capabilities(), forced=provider
+        )
+        return Executor(self.adapters).crawl(plan, url, max_pages=max_pages)
