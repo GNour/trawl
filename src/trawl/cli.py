@@ -46,6 +46,12 @@ def scrape(url: str, provider: str | None = None):
 
 
 @app.command()
+def crawl(url: str, max_pages: int = 10, provider: str | None = None):
+    result = _engine().crawl(url, max_pages=max_pages, provider=provider)
+    typer.echo(result.model_dump_json(indent=2))
+
+
+@app.command()
 def providers():
     engine = _engine()
     rows = []
