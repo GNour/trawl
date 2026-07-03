@@ -22,5 +22,10 @@ def scrape(url: str) -> dict:
     return _engine().scrape(url).model_dump()
 
 
+@mcp.tool()
+def crawl(url: str, max_pages: int = 10) -> dict:
+    return _engine().crawl(url, max_pages=max_pages).model_dump()
+
+
 def run_stdio():
     mcp.run()
