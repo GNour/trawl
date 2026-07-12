@@ -8,7 +8,7 @@ tags:
   - ai/ready
 source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
-updated: 2026-07-02
+updated: 2026-07-12
 ---
 
 # trawl — Documentation
@@ -45,6 +45,10 @@ The lean open-source cut shipped separately as **[[plans/mvp-1/README|MVP 1]]** 
 complete), extended by **[[plans/mvp-1.1/README|MVP 1.1]]** (self-hosted Crawl4AI provider + a new
 `crawl` capability — see [[decisions/0020-crawl4ai-adapter|ADR-0020]]).
 
+Slice 3 now has a development control-plane implementation: encrypted credential custody,
+bearer-token auth, provider validation, routing policy, and authenticated sync. The local engine
+still has no login/sync-down client; that remains Slice 4.
+
 ---
 
-*Source of truth for product, strategy, architecture, and brand. Last updated 2026-06-30.*
+*Source of truth for product, strategy, architecture, and brand. Last updated 2026-07-12.*

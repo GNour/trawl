@@ -83,6 +83,36 @@ crawl = ["crawl4ai"]
 trawl only connects to the server; it does not install, run, or secure it. See Crawl4AI's
 [self-hosting guide](https://docs.crawl4ai.com/core/self-hosting/) to run a server.
 
+## Control plane (development)
+
+Slice 3 adds a separate FastAPI control-plane service. It issues a bearer trawl token, encrypts
+provider credentials at rest, validates stored keys, persists a routing order, and exposes the
+authenticated `/v1/sync` configuration endpoint. It is not in the search or scrape hot path.
+
+Install the additional dependencies, generate a Fernet master key once, and start the service:
+
+```bash
+uv pip install -e ".[dev,cloud]"
+export TRAWL_CLOUD_MASTER_KEY="$(python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())')"
+trawl-cloud
+```
+
+On Windows PowerShell:
+
+```powershell
+uv pip install -e ".[dev,cloud]"
+$env:TRAWL_CLOUD_MASTER_KEY = python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+trawl-cloud
+```
+
+The service listens on `http://127.0.0.1:8000` by default; `GET /healthz` confirms it is running.
+Set `TRAWL_CLOUD_DB` to choose a database URL (the default is a local SQLite file). In production,
+use Postgres, TLS, a durable secret manager for `TRAWL_CLOUD_MASTER_KEY`, and keep the service
+private until authentication hardening is complete.
+
+The server returns plaintext provider keys only from authenticated `/v1/sync`; list responses are
+masked. `trawl login`/sync-down, the dashboard, usage reporting, and billing are later slices.
+
 ## MCP
 
 ```bash
@@ -105,7 +135,8 @@ route order.
 - Local-only.
 - Bring-your-own provider keys.
 - Firecrawl, Exa, and an optional self-hosted Crawl4AI adapter.
-- No hosted service.
+- No deployed hosted control plane; the Slice 3 service is a self-hosted development component.
+- No `trawl login`/automatic sync-down client yet.
 - No dashboard.
 - No billing.
 - No telemetry upload.

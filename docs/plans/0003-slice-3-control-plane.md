@@ -2,16 +2,21 @@
 title: "Slice 3 — Control Plane I (auth, keys, sync) Implementation Plan"
 tags:
   - type/project
-  - status/todo
+  - status/implemented
   - topic/backend
   - topic/cybersecurity
   - ai/ready
 source: internal - trawl design sessions (2026-06-30)
 created: 2026-06-30
-updated: 2026-07-01
+updated: 2026-07-12
 ---
 
 # Slice 3 — Control Plane I (auth, keys, sync) Implementation Plan
+
+> **Implementation status (2026-07-12):** Complete on `codex/control-plane`, pending merge. The
+> implementation uses the current `trawl.providers` registry (Firecrawl, Exa, Crawl4AI), includes
+> FastAPI/Uvicorn in the `cloud` extra, persists Crawl4AI `base_url`/`mode`, and provides the
+> `trawl-cloud` server command. The checkboxes below preserve the original planning record.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -19,9 +24,12 @@ updated: 2026-07-01
 
 **Architecture:** A separate package `trawl_cloud` (FastAPI + SQLModel/SQLite in dev, Postgres in prod). Provider secrets are encrypted via a `KeyManager` abstraction (local Fernet impl now; real KMS later — see [[decisions/0008-key-custody|ADR-0008]]). Auth is a bearer **trawl token** (random secret; only its SHA-256 hash is stored). The "test key" probe **reuses the open-core `trawl` adapters** to validate a credential against the live provider. The control plane is **not** on the hot path ([[decisions/0005-data-path|ADR-0005]]); it serves config, not searches.
 
-**Tech Stack:** Python 3.11+, FastAPI (already a dep), **SQLModel** (SQLAlchemy 2 + pydantic), **cryptography** (Fernet), `pytest` + FastAPI `TestClient`. Depends on the open-core `trawl` package for the test-key probe.
+**Tech Stack:** Python 3.11+, FastAPI/Uvicorn (the `cloud` optional dependency group), **SQLModel**
+(SQLAlchemy 2 + pydantic), **cryptography** (Fernet), `pytest` + FastAPI `TestClient`. Depends on
+the open-core `trawl` package for the test-key probe.
 
-**Prerequisite:** [[plans/0001-slice-1-core-cli-mcp|Slice 1]] and [[plans/0002-slice-2-providers-http|Slice 2]] implemented (the cloud imports `trawl.adapters`).
+**Prerequisite:** [[plans/0001-slice-1-core-cli-mcp|Slice 1]] and
+[[plans/0002-slice-2-providers-http|Slice 2]] implemented (the cloud imports `trawl.providers`).
 
 **Scope note:** Control Plane I only. Out of scope (later slices): `trawl login`/client sync wiring (Slice 4), quota aggregate, signed leases + billing (Slice 7), dashboard UI (Slice 8), OAuth login, real cloud KMS, multi-seat/teams. Per [[decisions/0016-open-core|ADR-0016]] the control plane is the **closed/cloud** component; it lives in `trawl_cloud/` here for development and would move to a private repo before any public open-core release.
 

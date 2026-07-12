@@ -17,8 +17,10 @@ MVP 1 accepts changes that improve the local open-source developer tool:
 - local benchmarks,
 - tests and examples.
 
-MVP 1 does not accept cloud control plane, billing, dashboard, telemetry upload, signed leases, or
-hosted-service work.
+The original MVP 1 surface does not add cloud dependencies to the local engine. Slice 3 now adds
+the development control plane under `src/trawl_cloud/`; keep its dependency direction one-way:
+`trawl_cloud` may import `trawl`, but the local `trawl` package must not import `trawl_cloud`.
+Login/sync-down, telemetry, billing, leases, and the dashboard remain later slices.
 
 ## Provider Adapter Checklist
 
@@ -44,6 +46,19 @@ pytest -v
 
 Live provider tests require provider API key environment variables and must skip cleanly when keys
 are absent.
+
+### Control plane
+
+Install cloud dependencies and run the focused suite with:
+
+```bash
+uv pip install -e ".[dev,cloud]"
+pytest tests/cloud -v
+```
+
+Start a local control plane with a generated `TRAWL_CLOUD_MASTER_KEY` as shown in the README.
+Never commit that key, log provider plaintext, or return plaintext credentials from list endpoints;
+only authenticated `/v1/sync` is permitted to decrypt keys for the local client.
 
 ## Code Style
 
