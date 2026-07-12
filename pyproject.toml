@@ -32,6 +32,7 @@ cloud = [
 
 [project.scripts]
 trawl = "trawl.cli:main"
+trawl-cloud = "trawl_cloud.app:run_cloud"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/trawl", "src/trawl_cloud"]

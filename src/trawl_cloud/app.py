@@ -30,3 +30,7 @@ def create_app(engine, key_manager) -> FastAPI:
 def run_cloud(host: str = "127.0.0.1", port: int = 8000) -> None:
     engine = make_engine(os.environ.get("TRAWL_CLOUD_DB", "sqlite:///./trawl_cloud.db"))
     uvicorn.run(create_app(engine, key_manager_from_env()), host=host, port=port)
+
+
+if __name__ == "__main__":
+    run_cloud()
