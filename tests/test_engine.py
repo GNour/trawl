@@ -8,9 +8,10 @@ class FakeAdapter:
     name = "fake"
     capabilities = {SEARCH}
 
-    def __init__(self, api_key=None, base_url=None):
+    def __init__(self, api_key=None, base_url=None, mode=None):
         self.api_key = api_key
         self.base_url = base_url
+        self.mode = mode
 
     def search(self, query, max_results=5):
         return SearchResponse(
@@ -50,3 +51,15 @@ def test_engine_skips_provider_with_missing_key(monkeypatch):
     assert "unconfigured" in engine.skipped
     assert "MISSING_KEY" in engine.skipped["unconfigured"]
     assert engine.search("q").provider == "fake"
+
+
+def test_engine_passes_crawl4ai_mode_to_adapter():
+    config = TrawlConfig(
+        providers={
+            "crawl4ai": ProviderConfig(enabled=True, base_url="http://localhost:11235", mode="md")
+        }
+    )
+
+    engine = Engine.from_config(config, registry={"crawl4ai": FakeAdapter})
+
+    assert engine.adapters["crawl4ai"].mode == "md"

@@ -27,9 +27,13 @@ class Engine:
             if not provider.enabled or name not in registry:
                 continue
             try:
-                adapters[name] = registry[name](
-                    api_key=resolve_api_key(name, provider), base_url=provider.base_url
-                )
+                adapter_kwargs = {
+                    "api_key": resolve_api_key(name, provider),
+                    "base_url": provider.base_url,
+                }
+                if name == "crawl4ai":
+                    adapter_kwargs["mode"] = provider.mode
+                adapters[name] = registry[name](**adapter_kwargs)
             except ConfigError as exc:
                 skipped[name] = str(exc)
         return cls(config, adapters, skipped)

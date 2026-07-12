@@ -10,6 +10,12 @@ def test_cli_providers_runs_without_config(tmp_path, monkeypatch):
     assert result.exit_code == 0
     assert (tmp_path / "trawl.toml").exists()
 
+    providers = CliRunner().invoke(app, ["providers"])
+
+    assert providers.exit_code == 0
+    assert '"provider": "crawl4ai"' in providers.output
+    assert '"status": "disabled"' in providers.output
+
 
 def test_cli_warns_and_reports_status_for_provider_with_missing_key(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)

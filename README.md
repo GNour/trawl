@@ -52,6 +52,37 @@ trawl search "OpenAI structured outputs JSON schema docs"
 trawl scrape "https://example.com"
 ```
 
+## Crawl
+
+With a Crawl4AI server configured, crawl a seed URL and return its discovered documents:
+
+```bash
+trawl crawl "https://example.com" --max-pages 10 --provider crawl4ai
+```
+
+## Crawl4AI (self-hosted, free)
+
+trawl can route to a [Crawl4AI](https://github.com/unclecode/crawl4ai) server you run yourself;
+no API key is required by default. Local Docker and a remote VPS use the same config shape:
+
+```toml
+[providers.crawl4ai]
+enabled = true
+base_url = "http://localhost:11235"
+mode = "crawl"
+
+[routing]
+scrape = ["crawl4ai"]
+crawl = ["crawl4ai"]
+```
+
+- **Local:** use the default `base_url`, `http://localhost:11235`.
+- **Remote/VPS:** set `base_url` to the public server URL. If its JWT authentication is enabled,
+  set `api_key_env` to an environment variable containing the issued Bearer token.
+
+trawl only connects to the server; it does not install, run, or secure it. See Crawl4AI's
+[self-hosting guide](https://docs.crawl4ai.com/core/self-hosting/) to run a server.
+
 ## MCP
 
 ```bash
@@ -73,7 +104,7 @@ route order.
 
 - Local-only.
 - Bring-your-own provider keys.
-- Firecrawl and Exa only.
+- Firecrawl, Exa, and an optional self-hosted Crawl4AI adapter.
 - No hosted service.
 - No dashboard.
 - No billing.

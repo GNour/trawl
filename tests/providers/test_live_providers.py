@@ -2,6 +2,7 @@ import os
 
 import pytest
 
+from trawl.providers.crawl4ai import Crawl4AIAdapter
 from trawl.providers.exa import ExaAdapter
 from trawl.providers.firecrawl import FirecrawlAdapter
 
@@ -20,3 +21,12 @@ def test_live_exa_search():
         "OpenAI structured outputs", max_results=1
     )
     assert response.provider == "exa"
+
+
+@pytest.mark.skipif(
+    not os.environ.get("CRAWL4AI_LIVE_TEST_URL"), reason="CRAWL4AI_LIVE_TEST_URL not set"
+)
+def test_live_crawl4ai_scrape():
+    adapter = Crawl4AIAdapter(base_url=os.environ["CRAWL4AI_LIVE_TEST_URL"])
+    document = adapter.scrape("https://example.com")
+    assert document.provider == "crawl4ai"

@@ -30,6 +30,9 @@ hosted-service work.
 - Raise `ProviderError` with safe messages.
 - Add mocked HTTP tests.
 - Add optional live tests gated by environment variables.
+- For self-hosted, keyless providers, leave `api_key_env` unset in the example config and use
+  `base_url` for the server location rather than a hardcoded class attribute. Test them with
+  `respx` as plain HTTP clients, just as for hosted providers.
 
 ## Testing
 
