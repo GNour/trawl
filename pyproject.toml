@@ -22,12 +22,19 @@ dev = [
     "respx>=0.21",
     "ruff>=0.8",
 ]
+cloud = [
+    "cryptography>=42",
+    "email-validator>=2",
+    "fastapi>=0.115",
+    "sqlmodel>=0.0.16",
+    "uvicorn>=0.30",
+]
 
 [project.scripts]
 trawl = "trawl.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/trawl"]
+packages = ["src/trawl", "src/trawl_cloud"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
