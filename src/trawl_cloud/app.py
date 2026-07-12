@@ -7,6 +7,7 @@ from fastapi import FastAPI
 
 from .crypto import key_manager_from_env
 from .db import init_models, make_engine
+from .routers import auth, providers, routing, sync
 
 
 def create_app(engine, key_manager) -> FastAPI:
@@ -14,6 +15,10 @@ def create_app(engine, key_manager) -> FastAPI:
     app.state.engine = engine
     app.state.key_manager = key_manager
     init_models(engine)
+    app.include_router(auth.router)
+    app.include_router(providers.router)
+    app.include_router(routing.router)
+    app.include_router(sync.router)
 
     @app.get("/healthz")
     def healthz():

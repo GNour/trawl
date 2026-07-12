@@ -15,6 +15,8 @@ class ProviderCredential(SQLModel, table=True):
     provider: str = Field(index=True)
     ciphertext: str
     enabled: bool = True
+    base_url: str | None = None
+    mode: str = "crawl"
 
 
 class RoutingPolicy(SQLModel, table=True):

@@ -23,3 +23,10 @@ def key_manager():
 @pytest.fixture
 def client(engine, key_manager):
     return TestClient(create_app(engine, key_manager))
+
+
+@pytest.fixture
+def auth_headers(client):
+    response = client.post("/v1/auth/register", json={"email": "dev@trawl.dev"})
+    assert response.status_code == 200
+    return {"Authorization": f"Bearer {response.json()['token']}"}

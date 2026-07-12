@@ -36,7 +36,7 @@ def key_manager_from_env() -> KeyManager:
     if not key:
         raise RuntimeError(
             "TRAWL_CLOUD_MASTER_KEY not set. Generate one with: "
-            "python -c \"from cryptography.fernet import Fernet; "
-            "print(Fernet.generate_key().decode())\""
+            'python -c "from cryptography.fernet import Fernet; '
+            'print(Fernet.generate_key().decode())"'
         )
     return LocalKeyManager(key.encode())
