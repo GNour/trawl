@@ -1,0 +1,11 @@
+[providers.firecrawl]
+enabled = true
+api_key_env = "FIRECRAWL_API_KEY"
+
+[providers.exa]
+enabled = true
+api_key_env = "EXA_API_KEY"
+
+[routing]
+search = ["exa", "firecrawl"]
+scrape = ["firecrawl", "exa"]
